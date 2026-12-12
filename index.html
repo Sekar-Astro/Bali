@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bali Family Adventure | Dec 21, 2026 – Jan 1, 2027</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            sand: {
+              50: '#faf9f6',
+              100: '#f3f0e8',
+              200: '#e6e0d2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for horizontal day selector */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-sand-50 text-slate-800 font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20">
+          <i data-lucide="palmtree" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-slate-900 text-base sm:text-lg leading-tight">Chivukula Bali Trip</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Dec 21, 2026 – Jan 1, 2027 • Mamora Ubud</p>
+        </div>
+      </div>
+
+      <!-- Quick Navigation Tabs -->
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <button onclick="scrollToSection('itinerary-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          Daily Plan
+        </button>
+        <button onclick="scrollToSection('packages-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          Tour Guide
+        </button>
+        <button onclick="openBookingModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition flex items-center gap-1.5">
+          <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+          <span>Driver Script</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-emerald-950 text-white">
+    <!-- Hero Background Image with Fallback -->
+    <img 
+      src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1800&q=80" 
+      onerror="this.onerror=null;this.src='https://placehold.co/1600x700/064e3b/ecfdf5?text=Ubud+Bali+Lush+Rainforest';"
+      alt="Ubud Bali Rice Terraces and Jungle" 
+      class="absolute inset-0 w-full h-full object-cover opacity-35"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/60 to-transparent"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold tracking-wide uppercase mb-5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          12 Days • 100% Vegetarian & Vegan • Toddler-Paced
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+          Bali Family Adventure
+        </h2>
+        <p class="text-base sm:text-lg text-emerald-100/90 leading-relaxed mb-8">
+          Crafted for <span class="font-semibold text-white">Nikilesh, Vijayashree & Ayra (2 yrs)</span>. Anchored at <span class="font-semibold text-white">Mamora Ubud</span> for all 11 nights with morning explorations, afternoon pool & nap breaks, and plant-based culinary gems.
+        </p>
+
+        <!-- Key Trip Metrics Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 text-emerald-300 text-xs font-medium mb-1">
+              <i data-lucide="plane-takeoff" class="w-4 h-4"></i>
+              <span>Outbound</span>
+            </div>
+            <p class="font-bold text-sm text-white">Dec 21, 07:45</p>
+            <p class="text-xs text-emerald-200/80">MEL → DPS (OD178)</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 text-emerald-300 text-xs font-medium mb-1">
+              <i data-lucide="plane-landing" class="w-4 h-4"></i>
+              <span>Return</span>
+            </div>
+            <p class="font-bold text-sm text-white">Jan 1, 20:20</p>
+            <p class="text-xs text-emerald-200/80">DPS → MEL (GA718)</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 text-emerald-300 text-xs font-medium mb-1">
+              <i data-lucide="home" class="w-4 h-4"></i>
+              <span>Home Base</span>
+            </div>
+            <p class="font-bold text-sm text-white">Mamora Ubud</p>
+            <p class="text-xs text-emerald-200/80">Jl. Sri Wedari (11 Nights)</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5">
+            <div class="flex items-center gap-2 text-emerald-300 text-xs font-medium mb-1">
+              <i data-lucide="leaf" class="w-4 h-4"></i>
+              <span>Dining Focus</span>
+            </div>
+            <p class="font-bold text-sm text-white">100% Veg / Vegan</p>
+            <p class="text-xs text-emerald-200/80">24 Curated Restaurants</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Filter & View Controls -->
+  <section id="itinerary-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div>
+          <h3 class="font-display font-bold text-xl text-slate-900">Day-by-Day Itinerary</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Filter by transport type or jump directly to any day of your trip</p>
+        </div>
+
+        <!-- Transport Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="filter-buttons">
+          <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition">
+            All 12 Days
+          </button>
+          <button onclick="setFilter('package')" data-filter="package" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+            <i data-lucide="car" class="w-3.5 h-3.5 text-amber-600"></i>
+            Brochure Packages (6)
+          </button>
+          <button onclick="setFilter('grab')" data-filter="grab" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
+            Grab Only Days
+          </button>
+          <button onclick="setFilter('custom')" data-filter="custom" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+            <i data-lucide="compass" class="w-3.5 h-3.5 text-sky-600"></i>
+            Custom Transfers
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Quick Day Scroller -->
+      <div class="pt-3 flex items-center gap-2 overflow-x-auto no-scrollbar" id="day-pills">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Itinerary Cards Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="itinerary-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </main>
+
+  <!-- Brochure Package Selection & Skip Guide -->
+  <section id="packages-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-2">
+            <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+            Brochure Cheat Sheet (tour aktivity baru)
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Which Brochure Packages to Book vs. Skip</h3>
+          <p class="text-sm text-slate-600 mt-1">All brochure prices are <strong>per vehicle</strong> (not per person) and include car, fuel, and driver.</p>
+        </div>
+        <button onclick="openBookingModal()" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          Copy WhatsApp Booking Message
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Book Column -->
+        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center gap-2.5 text-emerald-800 font-display font-bold text-lg mb-4">
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span>6 Packages to Book (Toddler-Approved)</span>
+          </div>
+          <ul class="space-y-3 text-sm">
+            <li class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>#1 UBUD FUN (Day 3)</span>
+                <span class="text-emerald-700">800k IDR / 9h</span>
+              </div>
+              <p class="text-slate-600 text-xs mt-1"><strong>Do:</strong> Bali Zoo (Orangutan breakfast), Coffee Making, Tlaga Singha Pool. <strong>Skip:</strong> Tegenungan Waterfall stairs.</p>
+            </li>
+            <li class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>#9 KINTAMANI TOUR (Day 5)</span>
+                <span class="text-emerald-700">800k IDR / 9h</span>
+              </div>
+              <p class="text-slate-600 text-xs mt-1"><strong>Do:</strong> Penglipuran car-free village, Mt. Batur viewpoint, Coffee Making. <strong>Skip:</strong> Steep Besakih stairs.</p>
+            </li>
+            <li class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>#12 SOUTH UBUD TOUR (Day 6)</span>
+                <span class="text-emerald-700">750k IDR / 8h</span>
+              </div>
+              <p class="text-slate-600 text-xs mt-1"><strong>Do:</strong> Barong Dance (09:30), Kemenuh Butterfly Park, Art Village. <strong>Skip:</strong> Tegenungan Waterfall.</p>
+            </li>
+            <li class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>#6 SOUTH BALI TOUR (Day 8)</span>
+                <span class="text-emerald-700">950k IDR / 10h</span>
+              </div>
+              <p class="text-slate-600 text-xs mt-1"><strong>Do:</strong> Nusa Dua / Sanur calm beach + GWK plaza. <strong>Swap:</strong> Skip Padang-Padang stairs & late Jimbaran.</p>
+            </li>
+            <li class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>#14 TANAH LOT TOUR (Day 9)</span>
+                <span class="text-emerald-700">850k IDR / 9h</span>
+              </div>
+              <p class="text-slate-600 text-xs mt-1"><strong>Do:</strong> Taman Ayun flat royal gardens, Coffee Plantation, Tanah Lot coastal park (afternoon).</p>
+            </li>
+            <li class="bg-white p-3.5 rounded-xl border border-emerald-100 shadow-xs">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>#11 UBUD HALF DAY – Opt 1 (Day 10)</span>
+                <span class="text-emerald-700">600k IDR / 5h</span>
+              </div>
+              <p class="text-slate-600 text-xs mt-1"><strong>Do:</strong> Tegallalang viewpoint, Tirta Empul koi pond, Coffee Making. <strong>Skip:</strong> Swings & Ulu Petanu stairs.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Avoid Column -->
+        <div class="bg-rose-50/60 border border-rose-200/80 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 text-rose-800 font-display font-bold text-lg mb-4">
+              <div class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </div>
+              <span>Packages to Avoid with a 2-Year-Old</span>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="bg-white p-3.5 rounded-xl border border-rose-100">
+                <p class="font-bold text-slate-900">#4 Instagram East Tour (05:00 AM Start)</p>
+                <p class="text-slate-600 text-xs mt-1">2.5+ hr drive each way and multi-hour photo queues at Lempuyang. Instead, we booked a relaxed 08:00 custom driver on Day 7 for Tirta Gangga & Taman Ujung.</p>
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-rose-100">
+                <p class="font-bold text-slate-900">#5 Ubud Adventure (ATV & Rafting)</p>
+                <p class="text-slate-600 text-xs mt-1">Quad bikes and white-water rafting have strict minimum age limits and aren't safe for toddlers.</p>
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-rose-100">
+                <p class="font-bold text-slate-900">#7 Nusa Penida Island (All Options A–D)</p>
+                <p class="text-slate-600 text-xs mt-1">05:30 AM wake-up, choppy fast-boat crossing from Sanur, and rough cliff roads with steep drops.</p>
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-rose-100">
+                <p class="font-bold text-slate-900">#8 Mt. Batur Sunrise (03:00 AM) & #13 Lovina Dolphins (04:00 AM)</p>
+                <p class="text-slate-600 text-xs mt-1">Pre-dawn departures and long winding mountain roads disrupt toddler sleep.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 p-4 rounded-xl bg-amber-100/80 border border-amber-200 text-amber-950 text-xs leading-relaxed">
+            <strong>Pro Tip for Mamora Ubud Dinners:</strong> For all evening dinners in Ubud & Sayan (Days 1–11), use <strong>Grab</strong> (5–15 mins) rather than keeping a tour driver waiting into the night.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5 text-white font-semibold">
+        <i data-lucide="palmtree" class="w-4 h-4 text-emerald-400"></i>
+        <span>Chivukula Family Bali Itinerary • Dec 21, 2026 – Jan 1, 2027</span>
+      </div>
+      <p>Base: Mamora Ubud (Jalan Sri Wedari) • 100% Vegetarian & Vegan Dining Guide</p>
+    </div>
+  </footer>
+
+  <!-- Day Detail Modal -->
+  <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fade-in">
+      <div id="modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Booking Script Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-display font-bold text-lg text-slate-900">Tour Operator Message</h4>
+        </div>
+        <button onclick="closeBookingModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">Send this message to your tour operator to lock in the 6 toddler-friendly packages with a car seat:</p>
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed font-mono select-all" id="whatsapp-script">Hi! We are staying at Mamora Ubud (Jalan Sri Wedari) from Dec 21 to Jan 1 and travelling with a 2-year-old toddler. From your brochure, we would like to book:
+- Dec 23: Package #1 (Ubud Fun - 800k)
+- Dec 25: Package #9 (Kintamani Tour - 800k)
+- Dec 26: Package #12 (South Ubud Tour - 750k)
+- Dec 28: Package #6 (South Bali Tour - 950k, swapping Uluwatu for Sanur)
+- Dec 29: Package #14 (Tanah Lot Tour - 850k)
+- Dec 30: Package #11 Option 1 (Ubud Half Day - 600k)
+
+Because of our 2-year-old, we will skip waterfalls and swings, start around 08:30–09:00, and return to Mamora Ubud by early afternoon. Please confirm vehicle availability and include a toddler car seat. Thank you!</div>
+      <div class="mt-5 flex items-center justify-end gap-3">
+        <span id="copy-feedback" class="text-xs font-semibold text-emerald-600 hidden">Copied to clipboard!</span>
+        <button onclick="copyScript()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition flex items-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          Copy Message
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Complete 12-Day Data Structure with verified Unsplash photography + placeholder fallbacks
+    const itineraryData = [
+      {
+        day: 1,
+        date: "Mon, Dec 21",
+        title: "Arrival in Bali & Settling into Mamora Ubud",
+        subtitle: "Airport Transfer • Unpacking Once • Pool Splash",
+        category: "custom",
+        transportBadge: "Airport Transfer + Grab",
+        packagePrice: "Pre-booked Airport Car",
+        image: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+1:+Mamora+Ubud+Arrival",
+        summary: "Touch down at Ngurah Rai Airport (DPS) at 11:00 on Batik Air OD178. Take your pre-booked private car with toddler seat north to Mamora Ubud (~1.5 hrs; ideal car nap time), unpack once for all 11 nights, and enjoy a gentle afternoon swim.",
+        schedule: [
+          { time: "11:00", label: "Arrive DPS Airport", detail: "Clear immigration/customs and meet your private driver with a toddler car seat." },
+          { time: "13:30", label: "Check-in at Mamora Ubud", detail: "Unpack once on Jalan Sri Wedari and enjoy a calm afternoon splash in the pool." },
+          { time: "17:30", label: "Early Neighborhood Dinner", detail: "Walk or take a 2-minute Grab for an easy meal before an early night." }
+        ],
+        dining: [
+          { meal: "Late Lunch", name: "Kafein Ubud", location: "Jalan Sri Wedari (same street as hotel)", note: "Tropical garden vibe with wholesome vegan bowls, smoothie bowls & fresh juices." },
+          { meal: "Light Dinner", name: "Plant Bistro Ubud", location: "Sayan (~10 mins via Grab)", note: "Treehouse ambiance with toddler-friendly vegan pasta, wood-fired pizza & warm soups." }
+        ],
+        toddlerTip: "Let Ayra nap during the 90-minute drive from the airport to Ubud so she wakes up refreshed for pool time."
+      },
+      {
+        day: 2,
+        date: "Tue, Dec 22",
+        title: "Central Ubud & Sacred Forest Walk",
+        subtitle: "Monkey Forest • Ubud Palace • Garden Dining",
+        category: "grab",
+        transportBadge: "Grab Only (5–10 min hops)",
+        packagePrice: "Pay-as-you-go Grab",
+        image: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+2:+Central+Ubud+Sanctuary",
+        summary: "Explore central Ubud via quick Grab rides. Take a shaded morning walk through Sangeh or Ubud Monkey Forest, admire Ubud Palace, browse wooden toys at Ubud Market, and return to Mamora Ubud by 12:30 for Ayra's nap.",
+        schedule: [
+          { time: "09:00", label: "Monkey Forest Sanctuary", detail: "Visit Sangeh (quieter & flatter) or Ubud Monkey Forest early before crowds build." },
+          { time: "10:45", label: "Ubud Palace & Art Market", detail: "Quick stroll past royal stone carvings and colorful market stalls." },
+          { time: "12:30", label: "Midday Return to Hotel", detail: "Head back to Mamora Ubud for lunch, nap time, and afternoon swimming." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "Herb Library Bali", location: "Jalan Jembawan, Central Ubud", note: "Tranquil sanctuary serving gentle pumpkin soup, steamed rice bowls & Balinese plant-based plates." },
+          { meal: "Dinner", name: "Moksa Ubud", location: "Sayan (~10 mins via Grab)", note: "Permaculture garden restaurant where Ayra can explore organic garden paths; try jackfruit tacos." }
+        ],
+        toddlerTip: "Keep snacks tucked inside zipped backpacks at Monkey Forest and carry Ayra in a carrier or hold hands."
+      },
+      {
+        day: 3,
+        date: "Wed, Dec 23",
+        title: "Bali Zoo & Tlaga Singha Jungle Pool",
+        subtitle: "Brochure Package #1: UBUD FUN (Modified)",
+        category: "package",
+        transportBadge: "Package #1 • Private Driver",
+        packagePrice: "800k IDR / 9 hrs (Start 09:00)",
+        image: "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+3:+Bali+Zoo+%26+Jungle+Pool",
+        summary: "Your first brochure package! Enjoy shaded, stroller-friendly paths and animal encounters at Bali Zoo, sample Balinese cocoa at a coffee plantation, and relax at Tlaga Singha's shallow poolside area—skipping Tegenungan Waterfall's steep stairs.",
+        schedule: [
+          { time: "09:00", label: "Bali Zoo (Singapadu)", detail: "Hand-feed deer, spot capybaras & orangutans along flat, shaded rainforest paths." },
+          { time: "11:30", label: "Coffee & Cocoa Tasting", detail: "Quick stop at a traditional coffee garden for herbal teas and sweet Balinese hot chocolate." },
+          { time: "12:15", label: "Tlaga Singha & Return", detail: "Poolside lunch and shallow splash; return to Mamora Ubud by 14:30 for nap time." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "Tlaga Singha Poolside", location: "Singapadu (or Wild Vegan Ubud)", note: "Ask for vegetarian nasi goreng, gado-gado, fries & fresh tropical fruit platter." },
+          { meal: "Dinner", name: "Sayuri Healing Food Cafe", location: "Sukma Kesuma, Ubud", note: "Spacious open wooden floor seating ideal for toddlers, plus vegan lasagna & cacao treats." }
+        ],
+        toddlerTip: "Tell your driver at pickup: 'Bali Zoo, Coffee Plantation, and Tlaga Singha only—please skip Tegenungan Waterfall.'"
+      },
+      {
+        day: 4,
+        date: "Thu, Dec 24",
+        title: "Christmas Eve Safari Adventure",
+        subtitle: "Bali Safari Tram • Festive Sayan Dinner",
+        category: "custom",
+        transportBadge: "Custom Half-Day Driver + Grab",
+        packagePrice: "Half-Day Transfer (~500k IDR)",
+        image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+4:+Christmas+Eve+Safari",
+        summary: "Celebrate Christmas Eve morning aboard Bali Safari's air-conditioned tram, spotting zebras, rhinos, hippos, and lions up close without tiring little legs. Return by 13:00 for a long nap before a special Christmas Eve feast.",
+        schedule: [
+          { time: "09:00", label: "Bali Safari Journey Tram", detail: "Air-conditioned safari tram ride through wildlife habitats—zero walking fatigue for Ayra." },
+          { time: "11:00", label: "Animal Presentation", detail: "Watch the morning educational animal show in shaded amphitheater seating." },
+          { time: "13:00", label: "Return & Christmas Eve Prep", detail: "Back at Mamora Ubud for afternoon nap and pool play before dinner." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "The Raw Temple", location: "Central Ubud", note: "Fresh, colorful vegan bowls, tacos, and cold-pressed tropical juices." },
+          { meal: "Christmas Eve Dinner", name: "Plant Bistro Ubud", location: "Sayan (~10 mins via Grab)", note: "Festive plant-based dinner featuring mushroom steak, truffle arancini & vegan tiramisu." }
+        ],
+        toddlerTip: "Book the 09:00 Safari entry online in advance so you board the first morning tram before tour buses arrive."
+      },
+      {
+        day: 5,
+        date: "Fri, Dec 25",
+        title: "Christmas Day in Penglipuran & Kintamani",
+        subtitle: "Brochure Package #9: KINTAMANI TOUR (Modified)",
+        category: "package",
+        transportBadge: "Package #9 • Private Driver",
+        packagePrice: "800k IDR / 9 hrs (Start 09:00)",
+        image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+5:+Christmas+in+Kintamani",
+        summary: "Spend Christmas morning strolling Penglipuran Traditional Village's flat, car-free flower-lined cobblestone street—the safest toddler walk in Bali—followed by cool volcano views at Mt. Batur and a cozy Christmas dinner back in Ubud.",
+        schedule: [
+          { time: "09:00", label: "Penglipuran Village", detail: "Car-free heritage village with smooth stone pathways where Ayra can walk safely." },
+          { time: "11:15", label: "Mt. Batur Viewpoint", detail: "Enjoy crisp highland breezes and panoramic volcanic lake views over lunch." },
+          { time: "14:00", label: "Return to Mamora Ubud", detail: "Ayra naps on the scenic drive down; spend Christmas afternoon by the hotel pool." }
+        ],
+        dining: [
+          { meal: "Christmas Lunch", name: "Grand Puncak Sari / Lakeview", location: "Kintamani Caldera Rim", note: "Buffet & à la carte Indonesian veg staples (fried rice, tofu, tempeh, fresh fruit) facing Mt. Batur." },
+          { meal: "Christmas Dinner", name: "Herb Library Bali", location: "Central Ubud", note: "Warm candlelit ambiance, acoustic music, and an extensive Balinese & international vegan menu." }
+        ],
+        toddlerTip: "Pack a light cardigan for Ayra—Kintamani sits at 1,500m elevation and feels pleasantly cool."
+      },
+      {
+        day: 6,
+        date: "Sat, Dec 26",
+        title: "Barong Dance & Butterfly Gardens",
+        subtitle: "Brochure Package #12: SOUTH UBUD TOUR (Modified)",
+        category: "package",
+        transportBadge: "Package #12 • Private Driver",
+        packagePrice: "750k IDR / 8 hrs (Start 08:45)",
+        image: "https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+6:+Barong+Dance+%26+Butterflies",
+        summary: "Watch the lively, colorful Barong & Kris Dance in Batubulan, then let Ayra marvel at hundreds of butterflies fluttering around flat, stroller-friendly tropical gardens at Kemenuh Butterfly Park.",
+        schedule: [
+          { time: "09:30", label: "Barong & Kris Dance", detail: "Colorful lion-like Barong costumes & gamelan music (sit near the aisle for easy breaks)." },
+          { time: "11:00", label: "Kemenuh Butterfly Park", detail: "Shaded, flat enclosed tropical garden filled with giant butterflies and koi ponds." },
+          { time: "13:30", label: "Return to Mamora Ubud", detail: "Back for lunch, afternoon nap, and quiet pool relaxation." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "Bella by Sage", location: "Nyuh Kuning, Ubud", note: "Traffic-free village setting with creamy vegan pastas, gnocchi & wood-fired pizzas." },
+          { meal: "Dinner", name: "Kafein Ubud", location: "Jalan Sri Wedari", note: "Convenient 2-minute hop from Mamora Ubud for healthy grain bowls and fresh smoothies." }
+        ],
+        toddlerTip: "Skip Tegenungan Waterfall on this tour so you reach Bella by Sage right at lunchtime."
+      },
+      {
+        day: 7,
+        date: "Sun, Dec 27",
+        title: "East Bali Royal Water Palaces",
+        subtitle: "Tirta Gangga Koi Ponds • Taman Ujung Gardens",
+        category: "custom",
+        transportBadge: "Custom Private Driver (7–8 hrs)",
+        packagePrice: "Custom Charter (~750k IDR)",
+        image: "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+7:+Tirta+Gangga+Water+Palace",
+        summary: "Instead of Brochure Package #4's exhausting 05:00 AM start, depart at a relaxed 08:00 AM for East Bali's royal water palaces—feeding giant koi fish at Tirta Gangga and strolling breezy oceanfront lawns at Taman Ujung.",
+        schedule: [
+          { time: "08:00", label: "Scenic Drive East", detail: "Depart Mamora Ubud (~1 hr 15 mins) through lush coastal hills to Karangasem." },
+          { time: "09:30", label: "Tirta Gangga Water Palace", detail: "Buy fish food at the gate so Ayra can feed hundreds of giant colorful koi fish." },
+          { time: "11:00", label: "Taman Ujung & Return", detail: "Explore wide grassy palace lawns by the sea; drive back to Ubud by 14:00 (car nap!)." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "Bali Asli / Warung Taman Ujung", location: "Karangasem, East Bali", note: "Countryside dining serving traditional Balinese vegetable curries, coconut greens & rice." },
+          { meal: "Dinner", name: "Dapur Usada", location: "Jalan Sugriwa, Ubud", note: "Ayurvedic vegetarian & vegan restaurant offering gentle kitchari, dosas & mild curries." }
+        ],
+        toddlerTip: "Hold Ayra's hand tightly when walking across the stone stepping-pillars over the koi pond at Tirta Gangga."
+      },
+      {
+        day: 8,
+        date: "Mon, Dec 28",
+        title: "Calm Beach Lagoons & GWK Cultural Park",
+        subtitle: "Brochure Package #6: SOUTH BALI TOUR (Modified)",
+        category: "package",
+        transportBadge: "Package #6 • Private Driver",
+        packagePrice: "950k IDR / 10 hrs (Start 08:30)",
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+8:+Calm+Beach+Day",
+        summary: "Enjoy a dedicated beach morning at Nusa Dua or Sanur—both offer wave-free, shallow lagoons and paved beachfront promenades ideal for a 2-year-old—followed by a photo stop at GWK Cultural Park's wide plaza.",
+        schedule: [
+          { time: "08:30", label: "Drive South via Toll Road", detail: "Reach Nusa Dua or Sanur Beach (~1 hr 15 mins) for calm morning sand & water play." },
+          { time: "11:30", label: "GWK Cultural Park", detail: "Admire the towering Garuda Wisnu statue from the flat plaza (skip cliff stairs)." },
+          { time: "14:00", label: "Return to Mamora Ubud", detail: "Swap late Uluwatu/Jimbaran for an afternoon return so Ayra naps comfortably in the car." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "Waroeng Bagoes Veg & Vegan", location: "Sanur Beach Area", note: "Warm, home-cooked vegan Indonesian favorites like gado-gado, mild noodles & spring rolls." },
+          { meal: "Dinner", name: "Namaskar Indian Pure Veg", location: "Central Ubud", note: "100% pure vegetarian Indian restaurant with mild dosas, idlis, paneer & soft rotis." }
+        ],
+        toddlerTip: "Pack swim diapers, sand toys, and a change of clothes in your day bag for the beach."
+      },
+      {
+        day: 9,
+        date: "Tue, Dec 29",
+        title: "Royal Moated Gardens & Tanah Lot Coast",
+        subtitle: "Brochure Package #14: TANAH LOT TOUR",
+        category: "package",
+        transportBadge: "Package #14 • Private Driver",
+        packagePrice: "850k IDR / 9 hrs (Start 09:30)",
+        image: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+9:+Taman+Ayun+%26+Tanah+Lot",
+        summary: "Stroll the wide, flat manicured lawns of Taman Ayun Royal Temple in Mengwi, pause at a coffee plantation, and visit iconic Tanah Lot Temple in the early afternoon before peak sunset traffic.",
+        schedule: [
+          { time: "09:30", label: "Taman Ayun Royal Temple", detail: "Completely stroller-friendly manicured gardens surrounded by lotus-filled moats." },
+          { time: "11:15", label: "Coffee Plantation & Lunch", detail: "Relaxed mid-day break near the Tabanan coast." },
+          { time: "13:00", label: "Tanah Lot & Return", detail: "Walk the flat coastal park gardens for ocean temple views; back at Mamora by 15:00." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "Dewi Sinta Restaurant", location: "Tanah Lot Area", note: "Spacious family dining with Indonesian vegetarian curries, fried rice & tropical fruit." },
+          { meal: "Dinner", name: "Clear Cafe", location: "Jalan Hanoman, Ubud", note: "Iconic Ubud cafe with an indoor koi pond at the entrance, floor cushions & huge veg menu." }
+        ],
+        toddlerTip: "Leaving Tanah Lot by 14:00 beats the heavy sunset traffic back toward Ubud."
+      },
+      {
+        day: 10,
+        date: "Wed, Dec 30",
+        title: "Tegallalang Valley & Tirta Empul Koi",
+        subtitle: "Brochure Package #11: UBUD HALF DAY (Option 1)",
+        category: "package",
+        transportBadge: "Package #11 • Half-Day Driver",
+        packagePrice: "600k IDR / 5 hrs (Start 09:00)",
+        image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+10:+Tegallalang+%26+Tirta+Empul",
+        summary: "A tailor-made 5-hour half-day excursion just north of Mamora Ubud! Admire Tegallalang's emerald rice terraces from a scenic upper viewpoint and walk the flat courtyards of Tirta Empul Temple.",
+        schedule: [
+          { time: "09:00", label: "Tegallalang Rice Terrace", detail: "Admire the iconic valley from a safe terrace cafe without climbing steep steps." },
+          { time: "10:30", label: "Tirta Empul Temple", detail: "Explore flat temple courtyards and feed the giant koi fish in the outer pond." },
+          { time: "13:00", label: "Return to Mamora Ubud", detail: "Back by lunchtime for Ayra's afternoon nap and pool time." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "Sage", location: "Nyuh Kuning, Ubud", note: "Beloved 100% vegan cafe with cozy seating, tempeh tacos, cauliflower wings & smoothie bowls." },
+          { meal: "Dinner", name: "Moksa Ubud", location: "Sayan (~10 mins via Grab)", note: "Return to sample their signature plant-based laksa, tempeh ribs & tropical desserts." }
+        ],
+        toddlerTip: "This 5-hour package is located just 15–20 minutes north of Mamora Ubud, meaning almost zero car fatigue."
+      },
+      {
+        day: 11,
+        date: "Thu, Dec 31",
+        title: "New Year's Eve Resort Day & Jungle Feast",
+        subtitle: "Zero Driving • Pool Play • Early NYE Celebration",
+        category: "grab",
+        transportBadge: "Grab Only (Local Ubud)",
+        packagePrice: "Relaxed Resort Day",
+        image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+11:+New+Year's+Eve+in+Ubud",
+        summary: "Keep New Year's Eve completely free of road trips and crowds. Enjoy a lazy breakfast, morning swimming at Mamora Ubud, a long afternoon nap, and an early celebratory dinner in Ubud's jungle canopy.",
+        schedule: [
+          { time: "08:30", label: "Leisurely Resort Morning", detail: "Slow breakfast, garden walks, and extended pool play right at Mamora Ubud." },
+          { time: "13:30", label: "Long Afternoon Nap", detail: "Ensure Ayra is well-rested before the evening festivities." },
+          { time: "18:00", label: "Early NYE Jungle Dinner", detail: "Dine early and return to Mamora before late-night traffic; watch local fireworks from the hotel." }
+        ],
+        dining: [
+          { meal: "Lunch", name: "Sayuri Healing Food Cafe", location: "Sukma Kesuma, Ubud", note: "Relaxed afternoon vibe with fresh salads, nori rolls & raw plant-based desserts." },
+          { meal: "New Year's Eve Dinner", name: "Zest Ubud / Plant Bistro", location: "Penestanan / Sayan", note: "Book an early 18:00 table for a celebratory plant-based feast in a magical jungle setting." }
+        ],
+        toddlerTip: "Book your 18:00 New Year's Eve dinner table a few days in advance as Ubud's top vegan spots fill up."
+      },
+      {
+        day: 12,
+        date: "Fri, Jan 1",
+        title: "New Year's Day Farewell & Flight Home",
+        subtitle: "Final Ubud Swim • Pre-Flight Dinner • GA718 to Melbourne",
+        category: "custom",
+        transportBadge: "Grab + Airport Transfer (15:30)",
+        packagePrice: "Pre-booked Airport Car",
+        image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+        fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+12:+Farewell+Bali",
+        summary: "Welcome 2027 with a peaceful final breakfast and morning swim at Mamora Ubud. After a farewell Ubud lunch, depart at 15:30 with your private driver for a pre-flight dinner near the airport before boarding Garuda Indonesia GA718 at 20:20.",
+        schedule: [
+          { time: "09:00", label: "Final Swim & Pack", detail: "Enjoy one last morning dip at Mamora Ubud and check out at 12:00 (store bags at reception)." },
+          { time: "15:30", label: "Depart for Airport Area", detail: "Allow 1.5–2 hrs south for New Year's Day traffic, stopping near Kuta/Seminyak for early dinner." },
+          { time: "20:20", label: "Board Garuda GA718", detail: "Overnight flight back to Melbourne T2 (arriving Jan 2 at 05:00)." }
+        ],
+        dining: [
+          { meal: "Farewell Ubud Lunch", name: "Herb Library / Dapur Usada", location: "Central Ubud", note: "Nourishing, comforting vegetarian lunch before heading south." },
+          { meal: "Pre-Flight Dinner (17:00)", name: "Namaskar Thali / Veganlicious", location: "Seminyak / Kuta (~15 mins to DPS)", note: "Quick, warm filling meal right before airport check-in. (Pre-book VGML/AVML on GA718!)." }
+        ],
+        toddlerTip: "Confirm Hindu Vegetarian (AVML) or Vegan (VGML) meals for all 3 tickets on Garuda Indonesia GA718 at least 48 hrs ahead."
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDayPills();
+      renderCards();
+      lucide.createIcons();
+    });
+
+    // Render Horizontal Quick Day Jump Pills
+    function renderDayPills() {
+      const container = document.getElementById('day-pills');
+      container.innerHTML = itineraryData.map(item => `
+        <button 
+          onclick="jumpToDay(${item.day})" 
+          class="shrink-0 px-3 py-1.5 rounded-xl border border-slate-200 bg-sand-50 hover:bg-emerald-50 hover:border-emerald-300 text-left transition group"
+        >
+          <div class="text-[11px] font-bold text-emerald-700 group-hover:text-emerald-800">Day ${item.day}</div>
+          <div class="text-xs font-medium text-slate-600 whitespace-nowrap">${item.date}</div>
+        </button>
+      `).join('');
+    }
+
+    // Set Transport Category Filter
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+        } else {
+          btn.classList.add('bg-slate-100', 'text-slate-700');
+          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+        }
+      });
+      renderCards();
+    }
+
+    // Render Day Cards
+    function renderCards() {
+      const grid = document.getElementById('itinerary-grid');
+      const filtered = currentFilter === 'all' 
+        ? itineraryData 
+        : itineraryData.filter(d => d.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const badgeColors = {
+          package: 'bg-amber-500/95 text-white',
+          grab: 'bg-emerald-600/95 text-white',
+          custom: 'bg-sky-600/95 text-white'
+        };
+
+        return `
+          <article id="day-card-${item.day}" class="card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col justify-between">
+            <div>
+              <!-- Image Header -->
+              <div class="relative h-56 sm:h-64 w-full overflow-hidden bg-emerald-950">
+                <img 
+                  src="${item.image}" 
+                  onerror="this.onerror=null;this.src='${item.fallback}';"
+                  alt="${item.title}" 
+                  class="w-full h-full object-cover transition duration-500 hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent"></div>
+                
+                <!-- Top Badges -->
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-slate-900 text-xs font-extrabold shadow-sm">
+                    DAY ${item.day} • ${item.date}
+                  </span>
+                  <span class="px-3 py-1 rounded-full ${badgeColors[item.category]} backdrop-blur-md text-xs font-semibold shadow-sm">
+                    ${item.transportBadge}
+                  </span>
+                </div>
+
+                <!-- Bottom Title Overlay -->
+                <div class="absolute bottom-4 left-4 right-4 text-white">
+                  <p class="text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1">${item.subtitle}</p>
+                  <h4 class="font-display text-xl sm:text-2xl font-bold leading-snug">${item.title}</h4>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 sm:p-6">
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                  ${item.summary}
+                </p>
+
+                <!-- Mini Timeline -->
+                <div class="space-y-2.5 mb-5">
+                  ${item.schedule.map(slot => `
+                    <div class="flex items-start gap-3 text-xs sm:text-sm">
+                      <span class="shrink-0 font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-lg mt-0.5">
+                        ${slot.time}
+                      </span>
+                      <div>
+                        <span class="font-semibold text-slate-900">${slot.label}:</span>
+                        <span class="text-slate-600">${slot.detail}</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Vegetarian & Vegan Dining Box -->
+                <div class="bg-emerald-50/70 border border-emerald-200/70 rounded-2xl p-4">
+                  <div class="flex items-center gap-2 text-emerald-800 font-bold text-xs uppercase tracking-wider mb-2.5">
+                    <i data-lucide="sprout" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Vegetarian & Vegan Dining</span>
+                  </div>
+                  <div class="space-y-2.5">
+                    ${item.dining.map(d => `
+                      <div class="bg-white/90 rounded-xl p-2.5 border border-emerald-100">
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                          <span class="text-xs font-bold text-slate-900">${d.meal}: <span class="text-emerald-700">${d.name}</span></span>
+                          <span class="text-[11px] text-slate-500">${d.location}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">${d.note}</p>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-5 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5 text-xs text-slate-600 truncate">
+                <i data-lucide="baby" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                <span class="truncate"><strong>Toddler Tip:</strong> ${item.toddlerTip}</span>
+              </div>
+              <button 
+                onclick="openDayModal(${item.day})" 
+                class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-400 hover:text-emerald-700 text-xs font-semibold text-slate-700 shadow-2xs transition"
+              >
+                Full View
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Jump to specific day card (resets filter to 'all' if hidden)
+    function jumpToDay(dayNum) {
+      if (currentFilter !== 'all') {
+        setFilter('all');
+      }
+      setTimeout(() => {
+        const el = document.getElementById(`day-card-${dayNum}`);
+        if (el) {
+          const yOffset = -80;
+          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 50);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.pageYOffset - 70;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    // Full Day Detail Modal
+    function openDayModal(dayNum) {
+      const item = itineraryData.find(d => d.day === dayNum);
+      if (!item) return;
+
+      const modal = document.getElementById('day-modal');
+      const content = document.getElementById('modal-content');
+
+      content.innerHTML = `
+        <div class="relative h-60 sm:h-72 w-full bg-emerald-950">
+          <img 
+            src="${item.image}" 
+            onerror="this.onerror=null;this.src='${item.fallback}';"
+            alt="${item.title}" 
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+          <button onclick="closeDayModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-black/75 flex items-center justify-center backdrop-blur-md transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+          <div class="absolute bottom-5 left-6 right-6 text-white">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-bold">Day ${item.day} • ${item.date}</span>
+              <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold">${item.packagePrice}</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold">${item.title}</h3>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Overview</h4>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${item.summary}</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Step-by-Step Schedule</h4>
+            <div class="space-y-3">
+              ${item.schedule.map(s => `
+                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-sand-50 border border-slate-200/70">
+                  <span class="font-mono font-bold text-xs sm:text-sm text-emerald-700 bg-white px-2.5 py-1 rounded-xl border border-emerald-200 shadow-2xs">${s.time}</span>
+                  <div>
+                    <p class="font-bold text-sm text-slate-900">${s.label}</p>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${s.detail}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3">Curated Vegetarian & Vegan Restaurants</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${item.dining.map(d => `
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                  <span class="text-[11px] font-bold uppercase text-emerald-700">${d.meal}</span>
+                  <h5 class="font-bold text-base text-slate-900 mt-0.5">${d.name}</h5>
+                  <p class="text-xs text-slate-500 mb-2">${d.location}</p>
+                  <p class="text-xs text-slate-700 leading-relaxed">${d.note}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+            <i data-lucide="baby" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+            <div class="text-xs sm:text-sm text-amber-950">
+              <strong>Toddler & Logistics Note:</strong> ${item.toddlerTip}
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDayModal() {
+      const modal = document.getElementById('day-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Booking Script Modal Controls
+    function openBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyScript() {
+      const text = document.getElementById('whatsapp-script').innerText;
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempTextarea);
+
+      const feedback = document.getElementById('copy-feedback');
+      feedback.classList.remove('hidden');
+      setTimeout(() => feedback.classList.add('hidden'), 2500);
+    }
+
+    // Close modals when clicking backdrop
+    window.addEventListener('click', (e) => {
+      const dayModal = document.getElementById('day-modal');
+      const bookingModal = document.getElementById('booking-modal');
+      if (e.target === dayModal) closeDayModal();
+      if (e.target === bookingModal) closeBookingModal();
+    });
+  </script>
+</body>
+</html>
