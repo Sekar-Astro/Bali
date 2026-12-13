@@ -76,11 +76,17 @@
 
       <!-- Quick Navigation Tabs -->
       <nav class="flex items-center gap-1 sm:gap-2">
+        <button onclick="scrollToSection('budget-summary')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          AUD Costs
+        </button>
         <button onclick="scrollToSection('itinerary-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
           Daily Plan
         </button>
         <button onclick="scrollToSection('packages-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
           Tour Guide
+        </button>
+        <button onclick="scrollToSection('extras-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          Spas & Gems
         </button>
         <button onclick="openBookingModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition flex items-center gap-1.5">
           <i data-lucide="message-square-plus" class="w-4 h-4"></i>
@@ -153,8 +159,15 @@
     </div>
   </section>
 
+  <!-- AUD Ticket & Tour Cost Summary -->
+  <section id="budget-summary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+    <div id="budget-summary-container" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </section>
+
   <!-- Interactive Filter & View Controls -->
-  <section id="itinerary-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+  <section id="itinerary-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
     <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
@@ -220,80 +233,80 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#10 EAST UBUD TOUR <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 2)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">750K / 8 hrs • 08:30</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">750K IDR ($62.50 AUD total • $31.25/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Monkey forest • Goa gajah temple • Cantolampo waterfall • Tirta empul temple • Coffee plantation</p>
+            <p class="text-slate-600 text-xs mt-1.5">8 hrs • 08:30 • Monkey forest • Goa gajah temple • Cantolampo waterfall • Tirta empul temple • Coffee plantation</p>
           </div>
 
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#1 UBUD FUN <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 3)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">800k / 9 hrs • 09:00</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">800k IDR ($66.67 AUD total • $33.33/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Bali zoo (Elephant mud fun / breakfast with orangutan) • Traditional coffee making process • Tegenungan waterfall • Tlaga singha infinity pool</p>
+            <p class="text-slate-600 text-xs mt-1.5">9 hrs • 09:00 • Bali zoo (Elephant mud fun / breakfast with orangutan) • Traditional coffee making process • Tegenungan waterfall • Tlaga singha infinity pool</p>
           </div>
 
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#3 WEST TOUR <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 4)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">850k / 9 hrs • 09:00</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">850k IDR ($70.83 AUD total • $35.42/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Banyumala Waterfall • Wanagiri Hidden Hill • Handara Gate • Beratan Temple • Jatiluwih UNESCO Heritage Rice Terrace</p>
+            <p class="text-slate-600 text-xs mt-1.5">9 hrs • 09:00 • Banyumala Waterfall • Wanagiri Hidden Hill • Handara Gate • Beratan Temple • Jatiluwih UNESCO Heritage Rice Terrace</p>
           </div>
 
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#9 KINTAMANI & BESAKIH TOUR <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 5)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">800K / 9 hrs • 08:30</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">800K IDR ($66.67 AUD total • $33.33/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Besakih (the mother temple) • Mt. Batur view point • Penglipuran traditional village • Traditional coffee making process</p>
+            <p class="text-slate-600 text-xs mt-1.5">9 hrs • 08:30 • Besakih (the mother temple) • Mt. Batur view point • Penglipuran traditional village • Traditional coffee making process</p>
           </div>
 
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#12 SOUTH UBUD TOUR <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 6)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">750k / 8 hrs • 07:30</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">750k IDR ($62.50 AUD total • $31.25/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Barong & kris dance • Art village (Silver & Batik factory) • Tegenungan waterfall • Butterfly park</p>
+            <p class="text-slate-600 text-xs mt-1.5">8 hrs • 07:30 • Barong & kris dance • Art village (Silver & Batik factory) • Tegenungan waterfall • Butterfly park</p>
           </div>
 
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#4 INSTAGRAM (EAST TOUR) <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 7 – Opt A)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">950k / 10 hrs • 05:00</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">950k IDR ($79.17 AUD total • $39.58/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5"><strong>Options A:</strong> Lempuyang Temple (The Heaven Gate) • Tirta Gangga water palace • Tukad Cepung Waterfall</p>
+            <p class="text-slate-600 text-xs mt-1.5">10 hrs • 05:00 • <strong>Options A:</strong> Lempuyang Temple (The Heaven Gate) • Tirta Gangga water palace • Tukad Cepung Waterfall</p>
             <p class="text-slate-500 text-[11px] mt-1"><strong>Options B:</strong> Lempuyang temple (The Heaven Gate) • Tirta Gangga water palace • Besakih (The Mother Temple) • Mt. Batur view point • Coffee plantation</p>
           </div>
 
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#6 ULUWATU (SOUTH BALI TOUR) <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 8)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">950k / 10 hrs • 10:00</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">950k IDR ($79.17 AUD total • $39.58/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Nusa Dua - Enjoy watersport activities • GWK (cultural park) • Padang-Padang beach • Uluwatu Temple • Jimbaran - Experience a seafood sunset dinner</p>
+            <p class="text-slate-600 text-xs mt-1.5">10 hrs • 10:00 • Nusa Dua - Enjoy watersport activities • GWK (cultural park) • Padang-Padang beach • Uluwatu Temple • Jimbaran - Experience a seafood sunset dinner</p>
           </div>
 
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#14 TANAH LOT/SUNSET TOUR <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 9)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">850K / 9 hrs • 10:00</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">850K IDR ($70.83 AUD total • $35.42/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Monkey forest • Taman ayun / the royal family temple • Coffee plantation • Tanah lot temple (Sunset)</p>
+            <p class="text-slate-600 text-xs mt-1.5">9 hrs • 10:00 • Monkey forest • Taman ayun / the royal family temple • Coffee plantation • Tanah lot temple (Sunset)</p>
           </div>
 
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80 md:col-span-2">
             <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#7 AMAZING PACKAGE NUSA PENIDA TOUR <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 10 – Opt D)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">1.200k–1.450k / person • 05:30</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">1.200k–1.450k/person ($100.00–$120.83 AUD pp • $200.00–$241.67 AUD for 2 adults) • 05:30</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 mt-2">
-              <p><strong>Options A (1.450k/person):</strong> West side + snorkeling 4 spot (sharing: Gamat, GT/Wall, Crystal Bay, Manta), Kelingking beach, Broken beach, Angel billabong</p>
-              <p><strong>Options B (1.200k/person – West side):</strong> Kelingking beach, Broken beach, Angel billabong beach, Crystal bay</p>
-              <p><strong>Options C (1.200k/person – East side):</strong> Diamond beach, Atuh beach, Tree house, Thousand island</p>
-              <p><strong>Options D (1.300k/person – Combination trip):</strong> Diamond beach, Kelingking beach, Broken beach, Angel billabong</p>
+              <p><strong>Options A (1.450k/pp | $120.83 AUD pp • $241.67 total):</strong> West side + snorkeling 4 spot (Gamat, GT/Wall, Crystal Bay, Manta), Kelingking, Broken, Angel billabong</p>
+              <p><strong>Options B (1.200k/pp | $100.00 AUD pp • $200.00 total):</strong> West side — Kelingking beach, Broken beach, Angel billabong beach, Crystal bay</p>
+              <p><strong>Options C (1.200k/pp | $100.00 AUD pp • $200.00 total):</strong> East side — Diamond beach, Atuh beach, Tree house, Thousand island</p>
+              <p><strong>Options D (1.300k/pp | $108.33 AUD pp • $216.67 total):</strong> Combination trip — Diamond beach, Kelingking beach, Broken beach, Angel billabong</p>
             </div>
             <p class="text-[11px] text-slate-500 mt-2"><strong>Price Inclusion:</strong> Private tour in Nusa Penida island, Return public boat ticket (Sanur–Nusa Penida), All entrance fee, Govt donation/tax, 1 Bottled Mineral Water, English speaking driver, Lunch (Indonesian / Western Food). <strong>What to bring:</strong> Change clothes, Sunglasses, Sunblock, Towel.</p>
           </div>
@@ -301,11 +314,11 @@
           <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200/80 md:col-span-2">
             <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#11 UBUD HALF DAY TOUR <span class="text-xs font-semibold text-emerald-700 ml-1">(Day 11 – Option 1)</span></span>
-              <span class="text-emerald-700 text-xs sm:text-sm">600k / 5 hrs • 09:00</span>
+              <span class="text-emerald-700 text-xs sm:text-sm">600k IDR ($50.00 AUD total • $25.00/adult) • 5 hrs • 09:00</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 mt-2">
-              <p><strong>Option 1 (600k/5hrs):</strong> Tegallalang rice terrace • Happy Swing • Ulu petanu waterfall • Tirta empul temple • Traditional coffee making process</p>
-              <p><strong>Option 2 (600K/5hrs):</strong> Mason (elephant park) • Happy swing • Rice terrace • Ulu petanu Waterfall • Tirta empul temple • Traditional coffee making process</p>
+              <p><strong>Option 1 (600k | $50.00 AUD):</strong> Tegallalang rice terrace • Happy Swing • Ulu petanu waterfall • Tirta empul temple • Traditional coffee making process</p>
+              <p><strong>Option 2 (600K | $50.00 AUD):</strong> Mason (elephant park) • Happy swing • Rice terrace • Ulu petanu Waterfall • Tirta empul temple • Traditional coffee making process</p>
             </div>
           </div>
         </div>
@@ -321,35 +334,204 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#2 UBUD TOUR</span>
-              <span class="text-slate-700 text-xs sm:text-sm">800k / 9 hrs • 07:30</span>
+              <span class="text-slate-700 text-xs sm:text-sm">800k IDR ($66.67 AUD total • $33.33/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Barong/keris dance • Tegenungan Waterfall • Butterfly park • Traditional Coffee Making Process • Happy Swing • Tegallalang Rice Terraces</p>
+            <p class="text-slate-600 text-xs mt-1.5">9 hrs • 07:30 • Barong/keris dance • Tegenungan Waterfall • Butterfly park • Traditional Coffee Making Process • Happy Swing • Tegallalang Rice Terraces</p>
           </div>
 
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#5 UBUD ADVENTURE</span>
-              <span class="text-slate-700 text-xs sm:text-sm">750k / 8 hrs • 08:30</span>
+              <span class="text-slate-700 text-xs sm:text-sm">750k IDR ($62.50 AUD total • $31.25/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">ATV Quad Bike • Water Tubing / Water Rafting • Infinity Pool</p>
+            <p class="text-slate-600 text-xs mt-1.5">8 hrs • 08:30 • ATV Quad Bike • Water Tubing / Water Rafting • Infinity Pool</p>
           </div>
 
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#8 PRIVATE MT. BATUR SUNRISE TRACKING OR BY JEEP</span>
-              <span class="text-slate-700 text-xs sm:text-sm">750k–950K / person (min 2) • 03:00</span>
+              <span class="text-slate-700 text-xs sm:text-sm">750k–950K/pp ($62.50–$79.17 AUD pp • $125.00–$158.33 for 2)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Mt. Batur • Natural hot spring (entrance ticket not included) • Traditional coffee making process</p>
+            <p class="text-slate-600 text-xs mt-1.5">03:00 (min 2 persons) • Mt. Batur • Natural hot spring (entrance ticket not included) • Traditional coffee making process</p>
           </div>
 
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
               <span>#13 NORTH BALI TOUR WITH SEE THE DOLPHIN</span>
-              <span class="text-slate-700 text-xs sm:text-sm">1.100K / 10 hrs (boat ticket not included) • 04:00</span>
+              <span class="text-slate-700 text-xs sm:text-sm">1.100K IDR ($91.67 AUD total • $45.83/adult)</span>
             </div>
-            <p class="text-slate-600 text-xs mt-1.5">Lovina beach (see the dolphin) • Gitgit Waterfall • Beratan temple & lake • Coffee plantation</p>
+            <p class="text-slate-600 text-xs mt-1.5">10 hrs • 04:00 (boat ticket not included) • Lovina beach (see the dolphin) • Gitgit Waterfall • Beratan temple & lake • Coffee plantation</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Private Driver vs. Brochure Package Guide -->
+      <div class="mt-8 p-5 rounded-2xl bg-amber-50 border border-amber-200">
+        <div class="flex items-center gap-2 text-amber-950 font-display font-bold text-base mb-2">
+          <i data-lucide="baby" class="w-5 h-5 text-amber-600"></i>
+          <span>Private Driver vs. Brochure Packages (Travelling with a 2-Year-Old)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700 leading-relaxed">
+          <div>
+            <p class="font-bold text-slate-900 mb-1">When Brochure Packages Win:</p>
+            <p>Mainland packages (#1–#6, #9–#14 at 600k–950k IDR per car) already act as a private car + fuel + driver for 5–10 hours—matching or beating standalone driver rates on long-distance days (#3 West, #6 Uluwatu, #9 Kintamani, #14 Tanah Lot). Package #7 (Nusa Penida) is also easier as a package because it bundles boats, island car, fees, and lunch.</p>
+          </div>
+          <div>
+            <p class="font-bold text-slate-900 mb-1">When a Custom Private Driver / Grab Wins:</p>
+            <p>Hiring one trusted private driver directly (~650k–750k IDR/day) lets you set toddler-friendly 08:30–09:00 start times (avoiding 05:00 AM starts on #4 and #7), leave a car seat in the trunk all week, and pause or return early for naps. For short central Ubud hops (Day 1 sights & dinners), Grab is much cheaper than a full-day car.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Massages, Missed Experiences & Hidden Gems -->
+  <section id="extras-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+      <div class="mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-semibold mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Wellness, Culture & Off-the-Beaten-Path
+        </span>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Top Ubud Massages, Missed Sights & Hidden Gems</h3>
+        <p class="text-sm text-slate-600 mt-1">Easy evening or afternoon add-ons around Mamora Ubud—complete with AUD & IDR prices (1 AUD ≈ 12,000 IDR)—without changing your brochure tour packages.</p>
+      </div>
+
+      <!-- Balinese Massages & Spas -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2.5 text-purple-900 font-display font-bold text-lg mb-4">
+          <div class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center">
+            <i data-lucide="flower-2" class="w-4 h-4"></i>
+          </div>
+          <span>Best Ubud Massages & Spas (Book Ahead for Dec/Jan)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Karsa Spa (Campuhan Rice Fields)</span>
+              <span class="text-purple-800 text-xs">240k–380k IDR ($20.00–$31.67 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Open-air bamboo pavilions overlooking rice paddies at the north end of Campuhan Ridge Walk (renowned hearing-impaired therapists). 60-min Balinese ~240k IDR (+15% tax); 90-min ~350k–380k IDR. <strong>Total for 2:</strong> ~$40.00–$63.33 AUD (+tax).</p>
+          </div>
+
+          <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Tjampuhan Spa (River Cave Jacuzzi)</span>
+              <span class="text-purple-800 text-xs">~450k–600k+ IDR ($37.50–$50.00+ AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Historic river-junction valley spa featuring an iconic hot & cold spring-water Jacuzzi inside a stone cavern (~10 mins from Mamora Ubud). <strong>Total for 2:</strong> ~$75.00–$100.00+ AUD.</p>
+          </div>
+
+          <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Taksu Spa (Jalan Goutama Selatan)</span>
+              <span class="text-purple-800 text-xs">450k–500k IDR ($37.50–$41.67 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Lush central-Ubud rainforest garden sanctuary with organic essential-oil massages and Lomi Lomi treatments, right near great cafes. <strong>Total for 2:</strong> ~$75.00–$83.33 AUD.</p>
+          </div>
+
+          <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Jaens Spa (Pengosekan) & In-Hotel Option</span>
+              <span class="text-purple-800 text-xs">395k–730k IDR ($32.92–$60.83 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Top pick for structured couples spa rituals (60–90 min). <strong>Parent tip with a 2-year-old:</strong> Take turns for solo 60-min spa breaks, or ask Mamora Ubud to arrange an in-room massage during Ayra's nap (~150k–250k IDR / $12.50–$20.83 AUD pp).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Important Missed Sights & Experiences -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2.5 text-emerald-900 font-display font-bold text-lg mb-4">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+            <i data-lucide="star" class="w-4 h-4"></i>
+          </div>
+          <span>Important Sights & Experiences Worth Adding</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Ubud Kecak & Fire Dance (19:30 Nightly) <span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Added to Day 1</span></span>
+              <span class="text-emerald-800 text-xs">100k IDR ($8.33 AUD pp • $16.67 total)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Now scheduled on Day 1 evening at Ubud Palace / Pura Dalem Ubud! Complementing Day 6's morning Barong Dance, this hypnotic chanting & fire performance is an easy 5-min Grab from Mamora Ubud (toddler on lap free).</p>
+          </div>
+
+          <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Vegetarian Balinese Cooking Class (Paon Bali)</span>
+              <span class="text-emerald-800 text-xs">350k–450k IDR ($29.17–$37.50 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Morning market visit and hands-on vegetarian Balinese cooking (tempeh, gado-gado, satay lilit, pepes) in Laplapan village near Ubud. <strong>Total for 2:</strong> ~$58.33–$75.00 AUD.</p>
+          </div>
+
+          <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Bali Bird Park (Singapadu, near Bali Zoo)</span>
+              <span class="text-emerald-800 text-xs">300k–385k IDR ($25.00–$32.08 AUD adult)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Flat, shaded walk-in aviaries with tropical birds, free-flight shows, and Komodo dragons—great for a 2-year-old (child ~192.5k IDR / $16.04 AUD; check age 2 cutoff when booking online).</p>
+          </div>
+
+          <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Pyramids of Chi Sound Healing (North Ubud)</span>
+              <span class="text-emerald-800 text-xs">~350k–450k IDR ($29.17–$37.50 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Sacred-geometry sound healing domes with gongs and singing bowls, plus a peaceful plant-based cafe overlooking rice fields—ideal for a solo parent reset while the other rests with Ayra.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden Gems -->
+      <div>
+        <div class="flex items-center gap-2.5 text-amber-900 font-display font-bold text-lg mb-4">
+          <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center">
+            <i data-lucide="gem" class="w-4 h-4"></i>
+          </div>
+          <span>Hidden Gems Near Your Planned Routes</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/80">
+            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Sari Timbul Glass Factory</span>
+              <span class="text-amber-900 text-xs">50k IDR ($4.17 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Fairy-tale sculpture garden & glassblowing gallery in Sebatu (right near Day 11 Tegallalang/Tirta Empul). Under 5 yrs free! <strong>Total for 2:</strong> $8.33 AUD.</p>
+          </div>
+
+          <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Gunung Kawi (Tampaksiring) <span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Added to Day 2</span></span>
+              <span class="text-amber-900 text-xs">75k IDR ($6.25 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Now added to Day 2 right after Tirta Empul (only 5 mins away)! 11th-century cliff-carved royal shrines & meditation caves. ~300 steps down—bring a baby carrier. <strong>Total for 2:</strong> $12.50 AUD.</p>
+          </div>
+
+          <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/80">
+            <div class="flex items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Taman Ujung & Sidemen Valley</span>
+              <span class="text-amber-900 text-xs">100k IDR ($8.33 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Wide, uncrowded oceanfront royal water palace in Karangasem (near Day 7 Tirta Gangga) plus untouched Sidemen Mt. Agung rice terraces. <strong>Total for 2:</strong> $16.67 AUD.</p>
+          </div>
+
+          <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Tibumana Waterfall <span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Added to Day 6</span></span>
+              <span class="text-amber-900 text-xs">30k IDR ($2.50 AUD pp)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Now added to Day 6 afternoon (~20 mins from Kemenuh Butterfly Park)! Tranquil single-curtain jungle waterfall far calmer than Tegenungan. <strong>Total for 2:</strong> $5.00 AUD.</p>
+          </div>
+
+          <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/80 md:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-900">
+              <span>Jalan Kajeng & Subak Juwuk Manis Rice Field Walk <span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Added to Day 12</span></span>
+              <span class="text-amber-900 text-xs">Free ($0.00 AUD)</span>
+            </div>
+            <p class="text-slate-600 text-xs mt-1.5">Now scheduled for Day 12 morning right near Mamora Ubud! Quiet, paved rice-paddy path parallel to Jalan Sri Wedari—zero scooters and ideal for a peaceful final morning stroll.</p>
           </div>
         </div>
       </div>
@@ -415,52 +597,178 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
   </div>
 
   <script>
+    const IDR_PER_AUD = 12000; // Indicative mid-market rate (1 AUD ≈ 12,000 IDR)
+    const wm = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=640`;
+    const fb = (label) => `https://placehold.co/640x420/065f46/ecfdf5?text=${encodeURIComponent(label)}`;
+
+    function fmtAud(idr) {
+      return '$' + (idr / IDR_PER_AUD).toFixed(2) + ' AUD';
+    }
+
+    function fmtIdrK(idr) {
+      if (idr === 0) return 'Free';
+      if (idr >= 1000000) return (idr / 1000000).toFixed(2).replace(/\.00$/, '') + 'M IDR';
+      return Math.round(idr / 1000) + 'k IDR';
+    }
+
+    function computeDayCosts(item) {
+      const p = item.pricing;
+      const tourTotalIdr = p.tourType === 'per_person' ? p.tourIdr * 2 : p.tourIdr;
+      const tourPerAdultIdr = p.tourType === 'per_person' ? p.tourIdr : p.tourIdr / 2;
+      const ticketsAdultIdr = p.tickets.reduce((sum, t) => sum + t.adultIdr, 0);
+      const ticketsChildIdr = p.tickets.reduce((sum, t) => sum + t.childIdr, 0);
+      const ticketsTotalIdr = ticketsAdultIdr * 2 + ticketsChildIdr;
+      const dayTotalIdr = tourTotalIdr + ticketsTotalIdr;
+      const perAdultTotalIdr = tourPerAdultIdr + ticketsAdultIdr;
+      return {
+        tourTotalIdr,
+        tourPerAdultIdr,
+        ticketsAdultIdr,
+        ticketsChildIdr,
+        ticketsTotalIdr,
+        dayTotalIdr,
+        perAdultTotalIdr
+      };
+    }
+
     // Complete 12-Day Data Structure with verified Unsplash photography + placeholder fallbacks
     const itineraryData = [
       {
         day: 1,
         date: "Mon, Dec 21",
-        title: "Arrival in Bali & Settling into Mamora Ubud",
-        subtitle: "Airport Transfer • Unpacking Once • Pool Splash",
+        title: "Arrival, Central Ubud Sights & Kecak Fire Dance",
+        subtitle: "Airport Transfer • Ubud Palace • Saraswati Temple • Campuhan Ridge • Kecak Dance",
         category: "custom",
         transportBadge: "Airport Transfer + Grab",
         packagePrice: "Pre-booked Airport Car",
+        pricing: {
+          tourType: "car",
+          tourIdr: 450000,
+          tourNote: "Private Airport Transfer (DPS → Ubud)",
+          tickets: [
+            { name: "Ubud Palace (Puri Saren Agung)", adultIdr: 0, childIdr: 0, note: "Free daytime entry" },
+            { name: "Saraswati Lotus Temple", adultIdr: 0, childIdr: 0, note: "Free daytime entry" },
+            { name: "Ubud Art Market & Campuhan Ridge", adultIdr: 0, childIdr: 0, note: "Free public walk" },
+            { name: "Ubud Kecak & Fire Dance (19:30)", adultIdr: 100000, childIdr: 0, note: "Added Sight • Toddler on lap free" }
+          ]
+        },
+        activities: [
+          {
+            name: "Ubud Palace (Puri Saren Agung)",
+            description: "Historic royal palace courtyard in central Ubud featuring intricate carved stone gates, pavilions, and calm flat paths.",
+            image: wm("Ubud_Palace,_Bali,_Indonesia,_20220822_0904_9820.jpg"),
+            fallback: fb("Ubud Palace")
+          },
+          {
+            name: "Saraswati Lotus Temple (Pura Taman Saraswati)",
+            description: "Iconic water temple dedicated to the goddess of wisdom, framed by giant blooming pink lotus ponds right off Jalan Raya Ubud.",
+            image: wm("Pura_Taman_Saraswati,_Ubud,_Bali,_20220823_0847_0263.jpg"),
+            fallback: fb("Saraswati Lotus Temple")
+          },
+          {
+            name: "Ubud Art Market",
+            description: "Vibrant multi-story market opposite Ubud Palace selling woven rattan bags, hand-carved wooden toys, sarongs, and local crafts.",
+            image: wm("Ubud_Bali_Indonesia_The_Market.jpg"),
+            fallback: fb("Ubud Art Market")
+          },
+          {
+            name: "Campuhan Ridge Walk (Sunset Stroll)",
+            description: "Breezy paved hilltop footpath winding above emerald river valleys and palm groves—easy for a gentle sunset walk.",
+            image: wm("Campuhan_Ridge_Walk,_Ubud,_Bali,_20220822_1422_0140.jpg"),
+            fallback: fb("Campuhan Ridge Walk")
+          },
+          {
+            name: "Ubud Kecak & Fire Dance (19:30)",
+            description: "Hypnotic Ramayana vocal chanting ('cak-cak-cak') and dramatic fire-dance finale performed under the stars at Ubud Palace / Pura Dalem.",
+            image: wm("Kecak_dance,_Bali_The_Isle_of_the_Gods,_pp78-79.jpg"),
+            fallback: fb("Ubud Kecak Fire Dance"),
+            isAddon: true
+          }
+        ],
         image: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80",
-        fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+1:+Mamora+Ubud+Arrival",
-        summary: "Touch down at Ngurah Rai Airport (DPS) at 11:00 on Batik Air OD178. Take your pre-booked private car with toddler seat north to Mamora Ubud (~1.5 hrs; ideal car nap time), unpack once for all 11 nights, and enjoy a gentle afternoon swim.",
+        fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+1:+Arrival+%26+Central+Ubud",
+        summary: "Touch down at Ngurah Rai Airport (DPS) at 11:00 on Batik Air OD178 and transfer north to Mamora Ubud (~1.5 hrs). After checking in and lunch on Jalan Sri Wedari, explore central Ubud's Ubud Palace, Saraswati Lotus Temple, Ubud Art Market, and Campuhan Ridge Walk, then cap off your first night at the 19:30 Ubud Kecak & Fire Dance.",
         schedule: [
-          { time: "11:00", label: "Arrive DPS Airport", detail: "Clear immigration/customs and meet your private driver with a toddler car seat." },
-          { time: "13:30", label: "Check-in at Mamora Ubud", detail: "Unpack once on Jalan Sri Wedari and enjoy a calm afternoon splash in the pool." },
-          { time: "17:30", label: "Early Neighborhood Dinner", detail: "Walk or take a 2-minute Grab for an easy meal before an early night." }
+          { time: "11:00", label: "Arrive DPS Airport & Transfer", detail: "Clear immigration/customs and meet your private driver with a toddler car seat for the 90-minute drive to Mamora Ubud." },
+          { time: "13:30", label: "Check-in & Late Lunch", detail: "Unpack once on Jalan Sri Wedari, freshen up, and enjoy a relaxing late lunch nearby." },
+          { time: "15:00", label: "Ubud Palace, Saraswati Temple & Art Market", detail: "Take a 5-minute Grab to explore Ubud Palace, the giant lotus ponds at Pura Taman Saraswati, and Ubud Art Market." },
+          { time: "17:00", label: "Campuhan Ridge Walk & Early Dinner", detail: "Enjoy a scenic sunset ridge walk followed by dinner in Sayan or central Ubud." },
+          { time: "19:30", label: "Ubud Kecak & Fire Dance", detail: "Watch the 1-hour evening Ramayana chanting & fire dance performance before heading back to Mamora Ubud." }
         ],
         dining: [
           { meal: "Late Lunch", name: "Kafein Ubud", location: "Jalan Sri Wedari (same street as hotel)", note: "Tropical garden vibe with wholesome vegan bowls, smoothie bowls & fresh juices." },
           { meal: "Light Dinner", name: "Plant Bistro Ubud", location: "Sayan (~10 mins via Grab)", note: "Treehouse ambiance with toddler-friendly vegan pasta, wood-fired pizza & warm soups." }
         ],
-        toddlerTip: "Let Ayra nap during the 90-minute drive from the airport to Ubud so she wakes up refreshed for pool time."
+        toddlerTip: "Let Ayra nap during the 90-minute drive from DPS to Ubud so she wakes up energized for the lotus ponds at Saraswati Temple and stroller-friendly Campuhan Ridge."
       },
       {
         day: 2,
         date: "Tue, Dec 22",
-        title: "Monkey Forest, Goa Gajah & Sacred Springs",
-        subtitle: "Brochure Package #10: EAST UBUD TOUR",
+        title: "Monkey Forest, Goa Gajah, Tirta Empul & Gunung Kawi",
+        subtitle: "Brochure Package #10: EAST UBUD TOUR + Gunung Kawi",
         category: "package",
         transportBadge: "Package #10 • Private Driver",
         packagePrice: "750K IDR / 8 hrs (Start 08:30)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 750000,
+          tourNote: "Package #10 Private Car + Driver (8 hrs)",
+          tickets: [
+            { name: "Monkey Forest", adultIdr: 130000, childIdr: 0, note: "Under 3 yrs free" },
+            { name: "Goa Gajah Temple", adultIdr: 50000, childIdr: 0, note: "Toddler free (sarong incl.)" },
+            { name: "Cantolampo Waterfall", adultIdr: 25000, childIdr: 0, note: "Toddler free" },
+            { name: "Tirta Empul Temple", adultIdr: 75000, childIdr: 0, note: "Under 5 yrs free" },
+            { name: "Coffee Plantation", adultIdr: 0, childIdr: 0, note: "Free entry (tasting optional)" },
+            { name: "Gunung Kawi (Tampaksiring)", adultIdr: 75000, childIdr: 0, note: "Added Gem • 5 mins from Tirta Empul; toddler free" }
+          ]
+        },
         activities: [
-          "Monkey forest",
-          "Goa gajah temple",
-          "Cantolampo waterfall",
-          "Tirta empul temple",
-          "Coffee plantation"
+          {
+            name: "Monkey forest",
+            description: "Sacred rainforest sanctuary in central Ubud home to mossy stone temples, giant banyan trees, and hundreds of long-tailed macaques.",
+            image: wm("Sacred_Monkey_Forest_Sanctuary_(49818583963).jpg"),
+            fallback: fb("Monkey Forest")
+          },
+          {
+            name: "Goa gajah temple",
+            description: "9th-century archaeological 'Elephant Cave' featuring dramatic demonic relief carvings, sacred bathing pools, and lush riverside gardens.",
+            image: wm("Petirtaan_Goa_Gajah.jpg"),
+            fallback: fb("Goa Gajah Temple")
+          },
+          {
+            name: "Cantolampo waterfall",
+            description: "Scenic stepped rock waterfall in Gianyar where clear river water cascades down black volcanic stone terraces.",
+            image: wm("Kanto_lampo.jpg"),
+            fallback: fb("Cantolampo Waterfall")
+          },
+          {
+            name: "Tirta empul temple",
+            description: "Revered Hindu water temple famous for its bubbling sacred spring pools, koi ponds, and traditional Balinese purification rituals.",
+            image: wm("Tirta_Empul_Temple.jpg"),
+            fallback: fb("Tirta Empul Temple")
+          },
+          {
+            name: "Coffee plantation",
+            description: "Peaceful tropical spice and coffee garden offering complimentary herbal tea, cocoa, and traditional Balinese coffee tastings.",
+            image: wm("Plantacja_Kopi_Luwak_na_Bali.jpg"),
+            fallback: fb("Coffee Plantation")
+          },
+          {
+            name: "Gunung Kawi (Tampaksiring)",
+            description: "11th-century river-valley sanctuary with 10 towering royal shrines and meditation caves carved straight into sheer volcanic cliff faces.",
+            image: wm("Gunung_Kawi_Temple_in_Bali.jpg"),
+            fallback: fb("Gunung Kawi Temple"),
+            isAddon: true
+          }
         ],
         image: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+2:+East+Ubud+Tour",
-        summary: "Explore Ubud's iconic cultural and natural highlights on Brochure Package #10 (East Ubud Tour). Walk among sacred forest macaques, visit ancient Goa Gajah cave temple, admire Cantolampo Waterfall, see the holy springs at Tirta Empul, and finish with local coffee tasting.",
+        summary: "Explore Ubud's iconic cultural and natural highlights on Brochure Package #10 (East Ubud Tour) plus nearby Gunung Kawi! Walk among sacred forest macaques, visit ancient Goa Gajah, admire Cantolampo Waterfall, visit Tirta Empul holy springs, explore the cliff-carved shrines of Gunung Kawi (5 mins away), and finish with a coffee plantation stop.",
         schedule: [
           { time: "08:30", label: "Monkey Forest & Goa Gajah Temple", detail: "Start at 08:30 through shaded Sacred Monkey Forest paths, then explore the historic Elephant Cave carvings at Goa Gajah." },
-          { time: "11:30", label: "Cantolampo Waterfall", detail: "Take in the cascading terraced rock waterfall in Gianyar." },
-          { time: "13:30", label: "Tirta Empul Temple & Coffee Plantation", detail: "Visit the sacred purification pools and koi ponds at Tirta Empul, followed by a Coffee Plantation tasting before returning around 16:30." }
+          { time: "11:15", label: "Cantolampo Waterfall", detail: "Take in the cascading terraced rock waterfall in Gianyar." },
+          { time: "13:00", label: "Tirta Empul Temple & Gunung Kawi (Tampaksiring)", detail: "Visit Tirta Empul's sacred springs and koi ponds, then head 5 minutes down the road to Gunung Kawi's 11th-century cliff shrines." },
+          { time: "15:30", label: "Coffee Plantation & Return", detail: "Stop for herbal tea, Balinese coffee & cocoa tasting before returning to Mamora Ubud around 16:45." }
         ],
         dining: [
           { meal: "Lunch", name: "Herb Library Bali", location: "Jalan Jembawan, Central Ubud", note: "Tranquil sanctuary serving gentle pumpkin soup, steamed rice bowls & Balinese plant-based plates." },
@@ -476,11 +784,42 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
         category: "package",
         transportBadge: "Package #1 • Private Driver",
         packagePrice: "800k IDR / 9 hrs (Start 09:00)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 800000,
+          tourNote: "Package #1 Private Car + Driver (9 hrs)",
+          tickets: [
+            { name: "Bali Zoo (General Admission)", adultIdr: 395000, childIdr: 280000, note: "Child 2–12 yrs: 280k IDR; Orangutan Breakfast/Mud Fun optional upgrade" },
+            { name: "Traditional Coffee Making Process", adultIdr: 0, childIdr: 0, note: "Free entry" },
+            { name: "Tegenungan Waterfall", adultIdr: 30000, childIdr: 0, note: "Toddler free" },
+            { name: "Tlaga Singha Infinity Pool", adultIdr: 200000, childIdr: 0, note: "Includes F&B credit; toddlers generally free" }
+          ]
+        },
         activities: [
-          "Bali zoo (Elephant mud fun / breakfast with orangutan)",
-          "Traditional coffee making process",
-          "Tegenungan waterfall",
-          "Tlaga singha infinity pool"
+          {
+            name: "Bali zoo (Elephant mud fun / breakfast with orangutan)",
+            description: "Shaded rainforest wildlife park in Singapadu featuring orangutans, elephants, deer feeding, and interactive animal encounters.",
+            image: wm("Orangutan_Bali_Zoo.jpg"),
+            fallback: fb("Bali Zoo")
+          },
+          {
+            name: "Traditional coffee making process",
+            description: "Hands-on demonstration of traditional wood-fire roasting, spice grinding, and tasting local Balinese coffee, cocoa, and herbal teas.",
+            image: wm("Luwak_coffee_beans.jpg"),
+            fallback: fb("Traditional Coffee Making")
+          },
+          {
+            name: "Tegenungan waterfall",
+            description: "Famous broad, powerful jungle waterfall south of Ubud surrounded by tropical cliffs and scenic upper viewpoint cafes.",
+            image: wm("Tegenungan_Waterfall_Ubud_Indonesia_-_panoramio_(6).jpg"),
+            fallback: fb("Tegenungan Waterfall")
+          },
+          {
+            name: "Tlaga singha infinity pool",
+            description: "Luxury riverside infinity pool club in Singapadu with terraced turquoise pools, sunbeds, and relaxed jungle views.",
+            image: wm("Infinity_Pool_(1471310973).jpg"),
+            fallback: fb("Tlaga Singha Infinity Pool")
+          }
         ],
         image: "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+3:+Ubud+Fun",
@@ -504,12 +843,49 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
         category: "package",
         transportBadge: "Package #3 • Private Driver",
         packagePrice: "850k IDR / 9 hrs (Start 09:00)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 850000,
+          tourNote: "Package #3 Private Car + Driver (9 hrs)",
+          tickets: [
+            { name: "Banyumala Waterfall", adultIdr: 50000, childIdr: 0, note: "Toddler free" },
+            { name: "Wanagiri Hidden Hill", adultIdr: 100000, childIdr: 0, note: "Covers photo decks/nests" },
+            { name: "Handara Gate", adultIdr: 50000, childIdr: 0, note: "Photo gate queue ticket" },
+            { name: "Beratan Temple (Ulun Danu)", adultIdr: 100000, childIdr: 0, note: "Toddler free" },
+            { name: "Jatiluwih UNESCO Rice Terrace", adultIdr: 50000, childIdr: 0, note: "Area conservation ticket" }
+          ]
+        },
         activities: [
-          "Banyumala Waterfall",
-          "Wanagiri Hidden Hill",
-          "Handara Gate",
-          "Beratan Temple",
-          "Jatiluwih UNESCO Heritage Rice Terrace"
+          {
+            name: "Banyumala Waterfall",
+            description: "Twin-stream waterfall tucked into a serene northern jungle amphitheater with a crystal-clear natural swimming pool at the base.",
+            image: wm("Banyumala_Waterfall.jpg"),
+            fallback: fb("Banyumala Waterfall")
+          },
+          {
+            name: "Wanagiri Hidden Hill",
+            description: "Scenic highland lookout perched above Twin Lakes Buyan & Tamblingan, famous for panoramic viewing decks and jungle swings.",
+            image: wm("Banyu_Wana_Amertha_Waterfall_SF0001.jpg"),
+            fallback: fb("Wanagiri Hidden Hill")
+          },
+          {
+            name: "Handara Gate",
+            description: "Iconic traditional Balinese split gate framed by misty green mountain peaks in Bedugul.",
+            image: wm("Bali_gate.jpg"),
+            fallback: fb("Handara Gate")
+          },
+          {
+            name: "Beratan Temple",
+            description: "Bali's famous 17th-century lakeside water temple (Pura Ulun Danu Beratan) appearing to float peacefully on misty Lake Beratan.",
+            image: wm("Ulun_Danu_Beratan_Temple.jpg"),
+            fallback: fb("Beratan Temple")
+          },
+          {
+            name: "Jatiluwih UNESCO Heritage Rice Terrace",
+            description: "Vast, sweeping amphitheater of UNESCO-protected subak rice terraces stretching across the foothills of Mount Batukaru.",
+            image: wm("Jatiluwih_rice_terraces_SF0002.jpg"),
+            fallback: fb("Jatiluwih Rice Terraces")
+          }
         ],
         image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+4:+West+Bali+Tour",
@@ -533,11 +909,42 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
         category: "package",
         transportBadge: "Package #9 • Private Driver",
         packagePrice: "800K IDR / 9 hrs (Start 08:30)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 800000,
+          tourNote: "Package #9 Private Car + Driver (9 hrs)",
+          tickets: [
+            { name: "Besakih (The Mother Temple)", adultIdr: 150000, childIdr: 0, note: "Includes shuttle & sarong; toddler free" },
+            { name: "Mt. Batur View Point (Kintamani)", adultIdr: 50000, childIdr: 0, note: "Regional retribution fee" },
+            { name: "Penglipuran Traditional Village", adultIdr: 50000, childIdr: 0, note: "Toddler free" },
+            { name: "Traditional Coffee Making Process", adultIdr: 0, childIdr: 0, note: "Free entry" }
+          ]
+        },
         activities: [
-          "Besakih (the mother temple)",
-          "Mt. Batur view point",
-          "Penglipuran traditional village",
-          "Traditional coffee making process"
+          {
+            name: "Besakih (the mother temple)",
+            description: "Bali's largest and holiest Hindu sanctuary—a sweeping complex of 23 terraced temples resting high on the slopes of Mount Agung.",
+            image: wm("Pura_Besakih.JPG"),
+            fallback: fb("Besakih Mother Temple")
+          },
+          {
+            name: "Mt. Batur view point",
+            description: "Crisp highland caldera rim overlook offering sweeping views of active Mount Batur volcano and glistening Lake Batur below.",
+            image: wm("Mount_batur_and_lake.jpg"),
+            fallback: fb("Mt Batur View Point")
+          },
+          {
+            name: "Penglipuran traditional village",
+            description: "Spotless, car-free heritage village lined with matching bamboo-roofed gates, vibrant flowers, and traditional Balinese family compounds.",
+            image: wm("ID-bali-penglipuran-2.jpg"),
+            fallback: fb("Penglipuran Village")
+          },
+          {
+            name: "Traditional coffee making process",
+            description: "Scenic highland garden stop to see traditional Balinese coffee roasting and sample warm spiced teas and cocoa.",
+            image: wm("Plantacja_Kopi_Luwak_na_Bali.jpg"),
+            fallback: fb("Coffee Making Process")
+          }
         ],
         image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+5:+Kintamani+%26+Besakih",
@@ -556,24 +963,64 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
       {
         day: 6,
         date: "Sat, Dec 26",
-        title: "Barong Dance, Art Village, Waterfall & Butterflies",
-        subtitle: "Brochure Package #12: SOUTH UBUD TOUR",
+        title: "Barong Dance, Art Village, Waterfalls & Butterflies",
+        subtitle: "Brochure Package #12: SOUTH UBUD TOUR + Tibumana Waterfall",
         category: "package",
         transportBadge: "Package #12 • Private Driver",
         packagePrice: "750k IDR / 8 hrs (Start 07:30)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 750000,
+          tourNote: "Package #12 Private Car + Driver (8 hrs)",
+          tickets: [
+            { name: "Barong & Kris Dance", adultIdr: 150000, childIdr: 0, note: "Show admission; toddler on lap free" },
+            { name: "Art Village (Silver & Batik)", adultIdr: 0, childIdr: 0, note: "Free workshop entry" },
+            { name: "Tegenungan Waterfall", adultIdr: 30000, childIdr: 0, note: "Toddler free" },
+            { name: "Butterfly Park (Kemenuh)", adultIdr: 100000, childIdr: 0, note: "Under 3 yrs free" },
+            { name: "Tibumana Waterfall", adultIdr: 30000, childIdr: 0, note: "Added Gem • ~20 mins from Butterfly Park; toddler free" }
+          ]
+        },
         activities: [
-          "Barong & kris dance",
-          "Art village (Silver & Batik factory)",
-          "Tegenungan waterfall",
-          "Butterfly park"
+          {
+            name: "Barong & kris dance",
+            description: "Vibrant morning theatrical performance in Batubulan depicting the classic Balinese battle of good vs. evil with lion-like Barong costumes and live gamelan.",
+            image: wm("Barong_dance,_Batubulan_Village,_Bali_1620.jpg"),
+            fallback: fb("Barong & Kris Dance")
+          },
+          {
+            name: "Art village (Silver & Batik factory)",
+            description: "Traditional artisan workshops in Celuk & Tohpati where master craftspeople demonstrate intricate silver filigree and wax-resist Batik textiles.",
+            image: wm("Canting_Batik.jpg"),
+            fallback: fb("Silver & Batik Art Village")
+          },
+          {
+            name: "Tegenungan waterfall",
+            description: "Powerful, iconic waterfall near Ubud framed by lush green canyon walls and riverside viewpoints.",
+            image: wm("Tegenungan_Waterfall_Ubud_Indonesia_-_panoramio_(6).jpg"),
+            fallback: fb("Tegenungan Waterfall")
+          },
+          {
+            name: "Butterfly park",
+            description: "Enclosed, flat tropical garden sanctuary in Kemenuh filled with hundreds of giant colourful butterflies, koi ponds, and shade.",
+            image: wm("Common_sailor_(Neptis_hylas_matuta)_Bali_I.jpg"),
+            fallback: fb("Butterfly Park")
+          },
+          {
+            name: "Tibumana Waterfall",
+            description: "Peaceful, symmetrical single-curtain jungle waterfall tucked in Bangli (~20 mins from Kemenuh)—serene emerald pool and easy forest bridge.",
+            image: wm("Air_Terjun_Sekumpul.jpg"),
+            fallback: fb("Tibumana Waterfall"),
+            isAddon: true
+          }
         ],
         image: "https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+6:+South+Ubud+Tour",
-        summary: "Experience cultural crafts and nature on Brochure Package #12 (South Ubud Tour): watch the lively Barong & Kris Dance, tour Balinese Silver & Batik artisan workshops in the Art Village, visit Tegenungan Waterfall, and walk among tropical butterflies at the Butterfly Park.",
+        summary: "Experience cultural crafts and nature on Brochure Package #12 (South Ubud Tour) plus hidden gem Tibumana Waterfall! Watch the lively Barong & Kris Dance, tour Silver & Batik artisan workshops in the Art Village, visit Tegenungan Waterfall, walk among butterflies at Kemenuh Butterfly Park, and finish at tranquil Tibumana Waterfall.",
         schedule: [
           { time: "07:30", label: "Barong & Kris Dance", detail: "Depart at 07:30 for Batubulan's morning Barong & Kris Dance performance with colorful costumes and live gamelan." },
           { time: "10:45", label: "Art Village (Silver & Batik Factory)", detail: "See traditional Balinese silversmiths in Celuk and hand-drawn Batik textile artisans." },
-          { time: "12:30", label: "Tegenungan Waterfall & Butterfly Park", detail: "Stop at Tegenungan Waterfall and end at the lush enclosed gardens of Kemenuh Butterfly Park before returning ~15:30." }
+          { time: "12:15", label: "Tegenungan Waterfall & Butterfly Park", detail: "Visit Tegenungan Waterfall and stroll the flat enclosed tropical gardens of Kemenuh Butterfly Park." },
+          { time: "15:00", label: "Tibumana Waterfall & Return", detail: "Take a short 20-minute detour to tranquil Tibumana Waterfall before returning to Mamora Ubud ~17:00." }
         ],
         dining: [
           { meal: "Lunch", name: "Bella by Sage", location: "Nyuh Kuning, Ubud", note: "Traffic-free village setting with creamy vegan pastas, gnocchi & wood-fired pizzas." },
@@ -589,10 +1036,35 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
         category: "package",
         transportBadge: "Package #4 • Private Driver",
         packagePrice: "950k IDR / 10 hrs (Start 05:00)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 950000,
+          tourNote: "Package #4 Opt A Private Car + Driver (10 hrs)",
+          tickets: [
+            { name: "Lempuyang Temple + Shuttle", adultIdr: 150000, childIdr: 0, note: "~100k entry + ~50k shuttle; toddler free" },
+            { name: "Tirta Gangga Water Palace", adultIdr: 70000, childIdr: 0, note: "Koi food ~10k extra; toddler free" },
+            { name: "Tukad Cepung Waterfall", adultIdr: 30000, childIdr: 0, note: "Toddler free" }
+          ]
+        },
         activities: [
-          "Lempuyang Temple (The Heaven Gate)",
-          "Tirta Gangga water palace",
-          "Tukad Cepung Waterfall"
+          {
+            name: "Lempuyang Temple (The Heaven Gate)",
+            description: "Sacred mountain-ridge temple famed for its soaring split Candi Bentar gateway directly framing volcano Mount Agung.",
+            image: wm("Bali_Pura_Lempuyang_Luhur.jpg"),
+            fallback: fb("Lempuyang Heaven Gate")
+          },
+          {
+            name: "Tirta Gangga water palace",
+            description: "Former royal water palace in Karangasem featuring ornate tiered fountains, lush gardens, and stone stepping paths across giant koi ponds.",
+            image: wm("Tirta_Gangga,_Karangasem,_Bali.jpg"),
+            fallback: fb("Tirta Gangga Water Palace")
+          },
+          {
+            name: "Tukad Cepung Waterfall",
+            description: "Dramatic hidden canyon waterfall where golden shafts of sunlight beam down through an open cave roof onto the misty stream.",
+            image: wm("Tukad_Cepung_Waterfall_(52462237566).jpg"),
+            fallback: fb("Tukad Cepung Waterfall")
+          }
         ],
         image: "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+7:+East+Bali+Instagram+Tour",
@@ -616,12 +1088,49 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
         category: "package",
         transportBadge: "Package #6 • Private Driver",
         packagePrice: "950k IDR / 10 hrs (Start 10:00)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 950000,
+          tourNote: "Package #6 Private Car + Driver (10 hrs)",
+          tickets: [
+            { name: "Nusa Dua Beach", adultIdr: 0, childIdr: 0, note: "Free beach access (watersports extra)" },
+            { name: "GWK Cultural Park (Regular)", adultIdr: 150000, childIdr: 0, note: "Under 100cm free; Top Statue tour 400k" },
+            { name: "Padang-Padang Beach", adultIdr: 15000, childIdr: 0, note: "Toddler free" },
+            { name: "Uluwatu Temple", adultIdr: 50000, childIdr: 0, note: "Under 4 yrs free (Kecak Dance 150k extra)" },
+            { name: "Jimbaran Sunset Dinner", adultIdr: 0, childIdr: 0, note: "Free beach entry; food paid à la carte" }
+          ]
+        },
         activities: [
-          "Nusa Dua - Enjoy watersport activities",
-          "GWK (cultural park)",
-          "Padang-Padang beach",
-          "Uluwatu Temple",
-          "Jimbaran - Experience a seafood sunset dinner"
+          {
+            name: "Nusa Dua - Enjoy watersport activities",
+            description: "Calm, reef-sheltered white-sand peninsula offering shallow turquoise lagoons and optional watersports like glass-bottom boats and banana rides.",
+            image: wm("Nusa_Dua_Bali.jpg"),
+            fallback: fb("Nusa Dua Beach")
+          },
+          {
+            name: "GWK (cultural park)",
+            description: "Expansive cliffside cultural park crowned by the colossal 121-metre Garuda Wisnu Kencana statue and wide paved plazas.",
+            image: wm("Garuda_Wisnu_Kencana_from_below.jpg"),
+            fallback: fb("GWK Cultural Park")
+          },
+          {
+            name: "Padang-Padang beach",
+            description: "Picture-perfect golden-sand cove tucked between limestone cliffs along the Bukit Peninsula, reached via a dramatic rock cleft.",
+            image: wm("Padang_Padang_Beach_Bali.jpg"),
+            fallback: fb("Padang-Padang Beach")
+          },
+          {
+            name: "Uluwatu Temple",
+            description: "Dramatic 11th-century sea temple perched 70 metres above crashing Indian Ocean waves on limestone cliffs.",
+            image: wm("Uluwatu_Temple.jpg"),
+            fallback: fb("Uluwatu Temple")
+          },
+          {
+            name: "Jimbaran - Experience a seafood sunset dinner",
+            description: "Iconic candlelit sunset dining right on the soft sand of Jimbaran Bay (with fresh grilled corn, veggies, tofu & rice options).",
+            image: wm("Jimbaran.jpg"),
+            fallback: fb("Jimbaran Sunset Dinner")
+          }
         ],
         image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+8:+Uluwatu+South+Bali",
@@ -645,11 +1154,42 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
         category: "package",
         transportBadge: "Package #14 • Private Driver",
         packagePrice: "850K IDR / 9 hrs (Start 10:00)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 850000,
+          tourNote: "Package #14 Private Car + Driver (9 hrs)",
+          tickets: [
+            { name: "Monkey Forest", adultIdr: 130000, childIdr: 0, note: "Under 3 yrs free" },
+            { name: "Taman Ayun Royal Temple", adultIdr: 50000, childIdr: 0, note: "Toddler free" },
+            { name: "Coffee Plantation", adultIdr: 0, childIdr: 0, note: "Free entry" },
+            { name: "Tanah Lot Temple", adultIdr: 75000, childIdr: 0, note: "Under 5 yrs free" }
+          ]
+        },
         activities: [
-          "Monkey forest",
-          "Taman ayun / the royal family temple",
-          "Coffee plantation",
-          "Tanah lot temple (Sunset)"
+          {
+            name: "Monkey forest",
+            description: "Lush, cool sacred forest walk among towering nutmeg and banyan trees inhabited by playful Balinese macaques.",
+            image: wm("Monkey_Forest.jpg"),
+            fallback: fb("Monkey Forest")
+          },
+          {
+            name: "Taman ayun / the royal family temple",
+            description: "UNESCO-listed 17th-century Mengwi royal temple surrounded by tranquil lotus-filled moats and wide flat manicured lawns.",
+            image: wm("Taman_Ayun.jpg"),
+            fallback: fb("Taman Ayun Temple")
+          },
+          {
+            name: "Coffee plantation",
+            description: "Relaxing countryside garden break to sample local Balinese coffee, pandan tea, mangosteen tea, and cocoa.",
+            image: wm("Plantacja_Kopi_Luwak_na_Bali.jpg"),
+            fallback: fb("Coffee Plantation")
+          },
+          {
+            name: "Tanah lot temple (Sunset)",
+            description: "Bali's iconic ocean-perched sea temple set on an offshore volcanic rock formation glowing golden at Indian Ocean sunset.",
+            image: wm("Tanah_Lot_in_Indian_Ocean_-_Bali.jpg"),
+            fallback: fb("Tanah Lot Temple")
+          }
         ],
         image: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+9:+Tanah+Lot+Sunset+Tour",
@@ -673,11 +1213,40 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
         category: "package",
         transportBadge: "Package #7 • Boat + Island Driver",
         packagePrice: "1.300k IDR / person (Start 05:30)",
+        pricing: {
+          tourType: "per_person",
+          tourIdr: 1300000,
+          tourNote: "Package #7 Opt D (1.300k/person × 2 adults; verify toddler boat fee)",
+          tickets: [
+            { name: "Return Boat (Sanur–Nusa Penida)", adultIdr: 0, childIdr: 0, note: "Included in package" },
+            { name: "Diamond, Kelingking, Broken & Angel Billabong", adultIdr: 0, childIdr: 0, note: "All island fees, govt tax & lunch included" }
+          ]
+        },
         activities: [
-          "Diamond beach",
-          "Kelingking beach",
-          "Broken beach",
-          "Angel billabong"
+          {
+            name: "Diamond beach",
+            description: "Dazzling turquoise bay on Nusa Penida's east coast framed by towering white limestone cliffs and diamond-shaped sea stacks.",
+            image: wm("Diamond_Beach_in_Nusa_Penida,_Bali.jpg"),
+            fallback: fb("Diamond Beach")
+          },
+          {
+            name: "Kelingking beach",
+            description: "Bali's most famous natural landmark—a soaring T-Rex-shaped green headland plunging into electric-blue surf.",
+            image: wm("Kelingking_Beach.jpg"),
+            fallback: fb("Kelingking Beach")
+          },
+          {
+            name: "Broken beach",
+            description: "Dramatic circular coastal cove carved out by the sea, connected to the ocean by a massive natural stone arch.",
+            image: wm("The_beauty_of_Broken_Beach,_Bali.jpg"),
+            fallback: fb("Broken Beach")
+          },
+          {
+            name: "Angel billabong",
+            description: "Crystal-clear emerald natural tidal infinity pool nestled right between rugged coastal rock ledges.",
+            image: wm("Angel's_Billabong,_Nusa_Penida.jpg"),
+            fallback: fb("Angel's Billabong")
+          }
         ],
         image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+10:+Nusa+Penida+Tour",
@@ -701,12 +1270,49 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
         category: "package",
         transportBadge: "Package #11 • Half-Day Driver",
         packagePrice: "600k IDR / 5 hrs (Start 09:00)",
+        pricing: {
+          tourType: "car",
+          tourIdr: 600000,
+          tourNote: "Package #11 Opt 1 Private Car + Driver (5 hrs)",
+          tickets: [
+            { name: "Tegallalang Rice Terrace", adultIdr: 25000, childIdr: 0, note: "Main gate access" },
+            { name: "Happy Swing", adultIdr: 200000, childIdr: 0, note: "Avg standard swing (~150k–350k IDR)" },
+            { name: "Ulu Petanu Waterfall", adultIdr: 30000, childIdr: 0, note: "Under 10 yrs free" },
+            { name: "Tirta Empul Temple", adultIdr: 75000, childIdr: 0, note: "Under 5 yrs free" },
+            { name: "Traditional Coffee Making Process", adultIdr: 0, childIdr: 0, note: "Free entry" }
+          ]
+        },
         activities: [
-          "Tegallalang rice terrace",
-          "Happy Swing",
-          "Ulu petanu waterfall",
-          "Tirta empul temple",
-          "Traditional coffee making process"
+          {
+            name: "Tegallalang rice terrace",
+            description: "Iconic emerald valley of steep, stepped palm-fringed rice terraces just 20 minutes north of Mamora Ubud.",
+            image: wm("Tegalalang_Rice_Terrace_-_Subak_Ceking_on_Bali_32.jpg"),
+            fallback: fb("Tegallalang Rice Terrace")
+          },
+          {
+            name: "Happy Swing",
+            description: "Famous jungle swing experience soaring high above tropical palms and scenic valley vistas.",
+            image: wm("Beautiful_woman_swings_near_waterfall_in_the_jungle_of_Bali_island,_Indonesia._(42736266902).jpg"),
+            fallback: fb("Happy Swing")
+          },
+          {
+            name: "Ulu petanu waterfall",
+            description: "Lush, easy-access forest waterfall near Tegallalang featuring bamboo bridges and refreshing mist.",
+            image: wm("Gitgit_waterfalls_in_Bali;_January_2015.jpg"),
+            fallback: fb("Ulu Petanu Waterfall")
+          },
+          {
+            name: "Tirta empul temple",
+            description: "Sacred Balinese water temple with ancient stone spouts, holy spring pools, and colourful koi fish.",
+            image: wm("Pura_Tirta_Empul_Bali_20120828a.jpg"),
+            fallback: fb("Tirta Empul Temple")
+          },
+          {
+            name: "Traditional coffee making process",
+            description: "Short educational stop demonstrating traditional Balinese coffee roasting, spices, and herbal teas.",
+            image: wm("Luwak_coffee_beans.jpg"),
+            fallback: fb("Traditional Coffee Making")
+          }
         ],
         image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/065f46/ecfdf5?text=Day+11:+Ubud+Half+Day+%26+NYE",
@@ -725,16 +1331,35 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
       {
         day: 12,
         date: "Fri, Jan 1",
-        title: "New Year's Day Farewell & Flight Home",
-        subtitle: "Final Ubud Swim • Pre-Flight Dinner • GA718 to Melbourne",
+        title: "Rice Field Walk, Final Swim & Flight Home",
+        subtitle: "Jalan Kajeng Rice Walk • Final Swim • Pre-Flight Dinner • GA718 to Melbourne",
         category: "custom",
-        transportBadge: "Grab + Airport Transfer (15:30)",
+        transportBadge: "Walk/Grab + Airport Transfer (15:30)",
         packagePrice: "Pre-booked Airport Car",
+        pricing: {
+          tourType: "car",
+          tourIdr: 450000,
+          tourNote: "Private Airport Transfer (Ubud → DPS)",
+          tickets: [
+            { name: "Jalan Kajeng / Subak Juwuk Manis Walk", adultIdr: 0, childIdr: 0, note: "Added Gem • Free public trail" },
+            { name: "Garuda Indonesia GA718 (DPS → MEL)", adultIdr: 0, childIdr: 0, note: "Pre-booked flight; confirm VGML/AVML meals" }
+          ]
+        },
+        activities: [
+          {
+            name: "Jalan Kajeng / Subak Juwuk Manis Rice Field Walk",
+            description: "Peaceful, scooter-free paved rice-paddy trail starting right behind Ubud Palace (parallel to Jalan Sri Wedari near Mamora Ubud)—lush palms, garden cafes, and easy stroller walking.",
+            image: wm("Ubud_Rice_Fields.jpg"),
+            fallback: fb("Jalan Kajeng Rice Field Walk"),
+            isAddon: true
+          }
+        ],
         image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+12:+Farewell+Bali",
-        summary: "Welcome 2027 with a peaceful final breakfast and morning swim at Mamora Ubud. After a farewell Ubud lunch, depart at 15:30 with your private driver for a pre-flight dinner near the airport before boarding Garuda Indonesia GA718 at 20:20.",
+        summary: "Welcome 2027 with a serene morning stroll along the Jalan Kajeng / Subak Juwuk Manis Rice Field Walk right near Mamora Ubud, followed by a final swim and farewell lunch. Depart at 15:30 for a pre-flight dinner near the airport before boarding Garuda Indonesia GA718 at 20:20.",
         schedule: [
-          { time: "09:00", label: "Final Swim & Pack", detail: "Enjoy one last morning dip at Mamora Ubud and check out at 12:00 (store bags at reception)." },
+          { time: "08:00", label: "Jalan Kajeng / Subak Juwuk Manis Rice Field Walk", detail: "Enjoy a peaceful, traffic-free morning walk through central Ubud's hidden rice paddies just steps from Jalan Sri Wedari." },
+          { time: "09:45", label: "Final Swim & Check-out (12:00)", detail: "One last morning dip at Mamora Ubud before noon check-out (store bags at reception)." },
           { time: "15:30", label: "Depart for Airport Area", detail: "Allow 1.5–2 hrs south for New Year's Day traffic, stopping near Kuta/Seminyak for early dinner." },
           { time: "20:20", label: "Board Garuda GA718", detail: "Overnight flight back to Melbourne T2 (arriving Jan 2 at 05:00)." }
         ],
@@ -750,10 +1375,78 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
 
     // Initialize Page
     document.addEventListener('DOMContentLoaded', () => {
+      renderBudgetSummary();
       renderDayPills();
       renderCards();
       lucide.createIcons();
     });
+
+    // Render AUD Ticket & Tour Cost Summary Banner
+    function renderBudgetSummary() {
+      const container = document.getElementById('budget-summary-container');
+      let toursIdr = 0;
+      let transfersIdr = 0;
+      let ticketsFamilyIdr = 0;
+      let ticketsAdultSumIdr = 0;
+      let ticketsChildSumIdr = 0;
+
+      itineraryData.forEach(item => {
+        const c = computeDayCosts(item);
+        if (item.category === 'package') toursIdr += c.tourTotalIdr;
+        else transfersIdr += c.tourTotalIdr;
+        ticketsFamilyIdr += c.ticketsTotalIdr;
+        ticketsAdultSumIdr += c.ticketsAdultIdr;
+        ticketsChildSumIdr += c.ticketsChildIdr;
+      });
+
+      const voaPerPersonIdr = 500000;
+      const levyPerPersonIdr = 150000;
+      const entryFeesTotalIdr = (voaPerPersonIdr + levyPerPersonIdr) * 3;
+      const tripSubtotalIdr = toursIdr + transfersIdr + ticketsFamilyIdr;
+      const grandTotalWithEntryIdr = tripSubtotalIdr + entryFeesTotalIdr;
+      const perAdultSubtotalIdr = (toursIdr + transfersIdr) / 2 + ticketsAdultSumIdr;
+
+      container.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wider mb-1.5">
+              <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+              AUD Ticket & Tour Estimate • 1 AUD ≈ 12,000 IDR
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900">Per-Person & Family Total Costs (2 Adults + Ayra, 2 yrs)</h3>
+          </div>
+          <div class="text-xs text-slate-500">
+            Excludes flights, Mamora Ubud stay & meals. Most temples/waterfalls are free for toddlers under 3–5 yrs.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">10 Brochure Tours</p>
+            <p class="font-display text-2xl font-extrabold text-slate-900 mt-1">${fmtAud(toursIdr)}</p>
+            <p class="text-xs text-slate-600 mt-1">${fmtAud(toursIdr / 2)} per adult • ${fmtIdrK(toursIdr)}</p>
+          </div>
+
+          <div class="rounded-2xl bg-sky-50/80 border border-sky-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-sky-800">Attraction Tickets (Est.)</p>
+            <p class="font-display text-2xl font-extrabold text-slate-900 mt-1">${fmtAud(ticketsFamilyIdr)}</p>
+            <p class="text-xs text-slate-600 mt-1">${fmtAud(ticketsAdultSumIdr)}/adult + ${fmtAud(ticketsChildSumIdr)} child (Bali Zoo)</p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Airport Cars + VOA & Bali Tax</p>
+            <p class="font-display text-2xl font-extrabold text-slate-900 mt-1">${fmtAud(transfersIdr + entryFeesTotalIdr)}</p>
+            <p class="text-xs text-slate-600 mt-1">Transfers ${fmtAud(transfersIdr)} + Entry VOA/Levy ${fmtAud(entryFeesTotalIdr)} (3 pax)</p>
+          </div>
+
+          <div class="rounded-2xl bg-emerald-600 text-white p-4 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">All-In Sightseeing Total</p>
+            <p class="font-display text-2xl font-extrabold mt-1">${fmtAud(grandTotalWithEntryIdr)}</p>
+            <p class="text-xs text-emerald-100 mt-1">${fmtAud(perAdultSubtotalIdr)}/adult (tours+tickets) + entry fees</p>
+          </div>
+        </div>
+      `;
+    }
 
     // Render Horizontal Quick Day Jump Pills
     function renderDayPills() {
@@ -797,6 +1490,7 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
           grab: 'bg-emerald-600/95 text-white',
           custom: 'bg-sky-600/95 text-white'
         };
+        const costs = computeDayCosts(item);
 
         return `
           <article id="day-card-${item.day}" class="card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col justify-between">
@@ -835,15 +1529,33 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
                 </p>
 
                 ${item.activities ? `
-                <!-- Exact Brochure Activities -->
+                <!-- Activity Photo & Description Grid -->
                 <div class="mb-5 bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5">
-                  <div class="flex items-center gap-1.5 text-amber-900 font-bold text-[11px] uppercase tracking-wider mb-2">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-600"></i>
-                    <span>Included Brochure Activities (Unmodified)</span>
+                  <div class="flex items-center justify-between gap-2 text-amber-900 font-bold text-[11px] uppercase tracking-wider mb-3">
+                    <div class="flex items-center gap-1.5">
+                      <i data-lucide="images" class="w-3.5 h-3.5 text-amber-600"></i>
+                      <span>${item.category === 'package' ? 'Included Brochure Activities + Added Sights' : 'Sightseeing Activities'}</span>
+                    </div>
+                    <span class="text-[10px] font-semibold text-amber-700">${item.activities.length} Stops</span>
                   </div>
-                  <div class="flex flex-wrap gap-1.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     ${item.activities.map(act => `
-                      <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200/80 text-xs font-medium text-slate-800">${act}</span>
+                      <div class="bg-white rounded-xl overflow-hidden border border-amber-200/80 shadow-2xs flex flex-col">
+                        <div class="relative h-24 w-full bg-emerald-950 overflow-hidden">
+                          <img 
+                            src="${act.image}" 
+                            onerror="this.onerror=null;this.src='${act.fallback}';"
+                            alt="${act.name}" 
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                          />
+                          ${act.isAddon ? `<span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shadow-xs">Added Gem</span>` : ''}
+                        </div>
+                        <div class="p-2.5">
+                          <p class="font-bold text-xs text-slate-900 leading-snug">${act.name}</p>
+                          <p class="text-[11px] text-slate-600 leading-relaxed mt-1">${act.description}</p>
+                        </div>
+                      </div>
                     `).join('')}
                   </div>
                 </div>
@@ -862,6 +1574,36 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
                       </div>
                     </div>
                   `).join('')}
+                </div>
+
+                <!-- Ticket & AUD Cost Breakdown -->
+                <div class="mb-5 bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-1.5 text-sky-900 font-bold text-xs uppercase tracking-wider">
+                      <i data-lucide="ticket" class="w-4 h-4 text-sky-600"></i>
+                      <span>Tickets & Tour Cost (AUD)</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-bold">
+                      Day Total: ${fmtAud(costs.dayTotalIdr)} (${fmtAud(costs.perAdultTotalIdr)}/adult)
+                    </span>
+                  </div>
+                  <div class="space-y-1.5 text-xs">
+                    <div class="flex items-center justify-between gap-2 text-slate-700 bg-white/90 px-2.5 py-1.5 rounded-xl border border-sky-100">
+                      <span class="font-medium">${item.pricing.tourNote}</span>
+                      <span class="font-semibold text-slate-900 shrink-0">${fmtAud(costs.tourTotalIdr)} (${fmtAud(costs.tourPerAdultIdr)}/adult)</span>
+                    </div>
+                    ${item.pricing.tickets.map(t => {
+                      const lineTotal = t.adultIdr * 2 + t.childIdr;
+                      return `
+                        <div class="flex items-center justify-between gap-2 text-slate-600 px-1.5">
+                          <span class="truncate">${t.name} <span class="text-[11px] text-slate-400">(${t.note})</span></span>
+                          <span class="font-medium text-slate-800 shrink-0">
+                            ${lineTotal === 0 ? 'Free / Incl.' : `${fmtAud(t.adultIdr)} pp • ${fmtAud(lineTotal)} total`}
+                          </span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
                 </div>
 
                 <!-- Vegetarian & Vegan Dining Box -->
@@ -935,6 +1677,7 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
 
       const modal = document.getElementById('day-modal');
       const content = document.getElementById('modal-content');
+      const costs = computeDayCosts(item);
 
       content.innerHTML = `
         <div class="relative h-60 sm:h-72 w-full bg-emerald-950">
@@ -965,15 +1708,26 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
 
           ${item.activities ? `
           <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2.5">Exact Brochure Activities (Unmodified)</h4>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-800">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-3">${item.category === 'package' ? 'Included Brochure Activities + Added Sights' : 'Sightseeing Activities'}</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${item.activities.map(act => `
-                <li class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-amber-200/70">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                  <span>${act}</span>
-                </li>
+                <div class="bg-white rounded-2xl overflow-hidden border border-amber-200/70 shadow-2xs">
+                  <div class="relative h-32 w-full bg-emerald-950 overflow-hidden">
+                    <img 
+                      src="${act.image}" 
+                      onerror="this.onerror=null;this.src='${act.fallback}';"
+                      alt="${act.name}" 
+                      class="w-full h-full object-cover"
+                    />
+                    ${act.isAddon ? `<span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shadow-xs">Added Gem</span>` : ''}
+                  </div>
+                  <div class="p-3">
+                    <p class="font-bold text-xs sm:text-sm text-slate-900">${act.name}</p>
+                    <p class="text-xs text-slate-600 leading-relaxed mt-1">${act.description}</p>
+                  </div>
+                </div>
               `).join('')}
-            </ul>
+            </div>
           </div>
           ` : ''}
 
@@ -989,6 +1743,43 @@ Please confirm availability and arrange a toddler car seat for our family. Thank
                   </div>
                 </div>
               `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-3">Ticket Details & AUD Prices (1 AUD ≈ 12,000 IDR)</h4>
+            <div class="rounded-2xl border border-sky-200 overflow-hidden bg-sky-50/40">
+              <div class="divide-y divide-sky-100 text-xs sm:text-sm">
+                <div class="flex items-center justify-between gap-3 p-3.5 bg-white">
+                  <div>
+                    <p class="font-bold text-slate-900">${item.pricing.tourNote}</p>
+                    <p class="text-xs text-slate-500">${fmtIdrK(costs.tourTotalIdr)} (${item.pricing.tourType === 'per_person' ? fmtIdrK(item.pricing.tourIdr) + ' pp' : 'per vehicle'})</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <p class="font-bold text-slate-900">${fmtAud(costs.tourTotalIdr)} total</p>
+                    <p class="text-[11px] text-slate-500">${fmtAud(costs.tourPerAdultIdr)} / adult</p>
+                  </div>
+                </div>
+                ${item.pricing.tickets.map(t => {
+                  const lineTotal = t.adultIdr * 2 + t.childIdr;
+                  return `
+                    <div class="flex items-center justify-between gap-3 p-3.5">
+                      <div>
+                        <p class="font-semibold text-slate-800">${t.name}</p>
+                        <p class="text-xs text-slate-500">${t.note}</p>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <p class="font-bold text-slate-900">${lineTotal === 0 ? 'Free / Included' : fmtAud(lineTotal) + ' total'}</p>
+                        <p class="text-[11px] text-slate-500">${t.adultIdr === 0 ? 'No extra ticket' : fmtAud(t.adultIdr) + ' / adult' + (t.childIdr > 0 ? ' + ' + fmtAud(t.childIdr) + ' child' : '')}</p>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="bg-sky-700 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                <span>Estimated Day Total (2 Adults + Ayra, 2 yrs)</span>
+                <span>${fmtAud(costs.dayTotalIdr)} total (${fmtAud(costs.perAdultTotalIdr)}/adult • ${fmtIdrK(costs.dayTotalIdr)})</span>
+              </div>
             </div>
           </div>
 
