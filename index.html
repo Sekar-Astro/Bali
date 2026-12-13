@@ -79,17 +79,11 @@
         <button onclick="scrollToSection('budget-summary')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
           AUD Costs
         </button>
-        <button onclick="scrollToSection('budget-summary')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
-          AUD Costs
-        </button>
         <button onclick="scrollToSection('itinerary-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
           Daily Plan
         </button>
         <button onclick="scrollToSection('packages-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
           Tour Guide
-        </button>
-        <button onclick="scrollToSection('extras-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
-          Spas & Gems
         </button>
         <button onclick="scrollToSection('extras-section')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
           Spas & Gems
@@ -172,15 +166,7 @@
     </div>
   </section>
 
-  <!-- AUD Ticket & Tour Cost Summary -->
-  <section id="budget-summary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-    <div id="budget-summary-container" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-      <!-- Populated dynamically by JS -->
-    </div>
-  </section>
-
   <!-- Interactive Filter & View Controls -->
-  <section id="itinerary-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
   <section id="itinerary-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
     <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
@@ -205,8 +191,6 @@
           <button onclick="setFilter('custom')" data-filter="custom" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
             <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-600"></i>
             Arrival & Departure (2)
-            <i data-lucide="plane" class="w-3.5 h-3.5 text-sky-600"></i>
-            Arrival & Departure (2)
           </button>
         </div>
       </div>
@@ -226,7 +210,6 @@
   </main>
 
   <!-- Complete Brochure Package Directory (tour aktivity baru) -->
-  <!-- Complete Brochure Package Directory (tour aktivity baru) -->
   <section id="packages-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -234,14 +217,10 @@
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold mb-2">
             <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
             Official Brochure Catalog (tour aktivity baru)
-            Official Brochure Catalog (tour aktivity baru)
           </span>
           <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">All 14 Brochure Packages & Exact Tour Details</h3>
           <p class="text-sm text-slate-600 mt-1">All tour stops, durations, start times, and pricing match the brochure verbatim—without modifying or removing any activities. Packages #1–#6 & #9–#14 list vehicle/tour rates; Packages #7 & #8 list per-person rates.</p>
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">All 14 Brochure Packages & Exact Tour Details</h3>
-          <p class="text-sm text-slate-600 mt-1">All tour stops, durations, start times, and pricing match the brochure verbatim—without modifying or removing any activities. Packages #1–#6 & #9–#14 list vehicle/tour rates; Packages #7 & #8 list per-person rates.</p>
         </div>
-        <button onclick="openBookingModal()" class="self-start sm:self-center shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2">
         <button onclick="openBookingModal()" class="self-start sm:self-center shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2">
           <i data-lucide="copy" class="w-4 h-4"></i>
           Copy WhatsApp Booking Message
@@ -735,8 +714,6 @@ Nikilesh Chivukula</div>
         date: "Mon, Dec 21",
         title: "Arrival, Central Ubud Sights & Kecak Fire Dance",
         subtitle: "Airport Transfer • Ubud Palace • Saraswati Temple • Campuhan Ridge • Kecak Dance",
-        title: "Arrival, Central Ubud Sights & Kecak Fire Dance",
-        subtitle: "Airport Transfer • Ubud Palace • Saraswati Temple • Campuhan Ridge • Kecak Dance",
         category: "custom",
         transportBadge: "Airport Transfer + Grab",
         packagePrice: "Pre-booked Airport Car + Grab",
@@ -810,7 +787,6 @@ Nikilesh Chivukula</div>
             backup: { name: "Plant Bistro Ubud", location: "Sayan (~10 mins via Grab)", note: "Treehouse ambiance with toddler-friendly vegan pasta, wood-fired pizza & warm soups." }
           }
         ],
-        toddlerTip: "Let Ayra nap during the 90-minute drive from DPS to Ubud so she wakes up energized for the lotus ponds at Saraswati Temple and stroller-friendly Campuhan Ridge."
         toddlerTip: "Let Ayra nap during the 90-minute drive from DPS to Ubud so she wakes up energized for the lotus ponds at Saraswati Temple and stroller-friendly Campuhan Ridge."
       },
       {
@@ -897,7 +873,6 @@ Nikilesh Chivukula</div>
             backup: { name: "Moksa Ubud", location: "Sayan (~10 mins via Grab)", note: "Permaculture garden restaurant where Ayra can explore organic garden paths; try jackfruit tacos." }
           }
         ],
-        toddlerTip: "Use a baby carrier for Cantolampo Waterfall stairs and keep snacks zipped inside your bag at Monkey Forest."
         toddlerTip: "Use a baby carrier for Cantolampo Waterfall stairs and keep snacks zipped inside your bag at Monkey Forest."
       },
       {
@@ -1016,9 +991,6 @@ Nikilesh Chivukula</div>
           { time: "09:00", label: "Banyumala Waterfall & Wanagiri Hidden Hill", detail: "Depart at 09:00 north to lush Banyumala Twin Waterfall and panoramic viewpoints at Wanagiri Hidden Hill." },
           { time: "12:30", label: "Handara Gate & Beratan Temple", detail: "Snap iconic photos at Handara Gate and stroll the lakeside gardens of Ulun Danu Beratan Temple." },
           { time: "15:00", label: "Jatiluwih UNESCO Heritage Rice Terrace", detail: "Walk the paved scenic pathways through Bali's sweeping UNESCO rice terraces before returning around 18:00." }
-          { time: "09:00", label: "Banyumala Waterfall & Wanagiri Hidden Hill", detail: "Depart at 09:00 north to lush Banyumala Twin Waterfall and panoramic viewpoints at Wanagiri Hidden Hill." },
-          { time: "12:30", label: "Handara Gate & Beratan Temple", detail: "Snap iconic photos at Handara Gate and stroll the lakeside gardens of Ulun Danu Beratan Temple." },
-          { time: "15:00", label: "Jatiluwih UNESCO Heritage Rice Terrace", detail: "Walk the paved scenic pathways through Bali's sweeping UNESCO rice terraces before returning around 18:00." }
         ],
                 dining: [
           {
@@ -1036,7 +1008,6 @@ Nikilesh Chivukula</div>
             backup: { name: "Plant Bistro Ubud", location: "Sayan (~10 mins via Grab)", note: "Festive plant-based dinner featuring mushroom steak, truffle arancini & vegan tiramisu." }
           }
         ],
-        toddlerTip: "Bring light jackets for the cool mountain air around Bedugul & Beratan Lake (1,200m+ elevation)."
         toddlerTip: "Bring light jackets for the cool mountain air around Bedugul & Beratan Lake (1,200m+ elevation)."
       },
       {
@@ -1110,13 +1081,10 @@ Nikilesh Chivukula</div>
           }
         ],
         toddlerTip: "Pack sarongs/long pants for Besakih Temple (rentals also available at entry) and a light cardigan for Kintamani."
-        toddlerTip: "Pack sarongs/long pants for Besakih Temple (rentals also available at entry) and a light cardigan for Kintamani."
       },
       {
         day: 6,
         date: "Sat, Dec 26",
-        title: "Barong Dance, Art Village, Waterfalls & Butterflies",
-        subtitle: "Brochure Package #12: SOUTH UBUD TOUR + Tibumana Waterfall",
         title: "Barong Dance, Art Village, Waterfalls & Butterflies",
         subtitle: "Brochure Package #12: SOUTH UBUD TOUR + Tibumana Waterfall",
         category: "package",
@@ -1175,10 +1143,6 @@ Nikilesh Chivukula</div>
           { time: "10:45", label: "Art Village (Silver & Batik Factory)", detail: "See traditional Balinese silversmiths in Celuk and hand-drawn Batik textile artisans." },
           { time: "12:15", label: "Tegenungan Waterfall & Butterfly Park", detail: "Visit Tegenungan Waterfall and stroll the flat enclosed tropical gardens of Kemenuh Butterfly Park." },
           { time: "15:00", label: "Tibumana Waterfall & Return", detail: "Take a short 20-minute detour to tranquil Tibumana Waterfall before returning to Mamora Ubud ~17:00." }
-          { time: "07:30", label: "Barong & Kris Dance", detail: "Depart at 07:30 for Batubulan's morning Barong & Kris Dance performance with colorful costumes and live gamelan." },
-          { time: "10:45", label: "Art Village (Silver & Batik Factory)", detail: "See traditional Balinese silversmiths in Celuk and hand-drawn Batik textile artisans." },
-          { time: "12:15", label: "Tegenungan Waterfall & Butterfly Park", detail: "Visit Tegenungan Waterfall and stroll the flat enclosed tropical gardens of Kemenuh Butterfly Park." },
-          { time: "15:00", label: "Tibumana Waterfall & Return", detail: "Take a short 20-minute detour to tranquil Tibumana Waterfall before returning to Mamora Ubud ~17:00." }
         ],
                 dining: [
           {
@@ -1196,7 +1160,6 @@ Nikilesh Chivukula</div>
             backup: { name: "Kafein Ubud", location: "Jalan Sri Wedari", note: "Convenient 2-minute hop from Mamora Ubud for healthy vegan grain bowls and fresh smoothies." }
           }
         ],
-        toddlerTip: "Sit near the aisle during the Barong Dance for easy stretch breaks, and carry water for the afternoon park walk."
         toddlerTip: "Sit near the aisle during the Barong Dance for easy stretch breaks, and carry water for the afternoon park walk."
       },
       {
@@ -1268,55 +1231,8 @@ Nikilesh Chivukula</div>
         date: "Mon, Dec 28",
         title: "Nusa Dua, GWK, Padang-Padang, Uluwatu & Jimbaran",
         subtitle: "Brochure Package #6: ULUWATU (SOUTH BALI TOUR)",
-        title: "Nusa Dua, GWK, Padang-Padang, Uluwatu & Jimbaran",
-        subtitle: "Brochure Package #6: ULUWATU (SOUTH BALI TOUR)",
         category: "package",
         transportBadge: "Package #6 • Private Driver",
-        packagePrice: "950k IDR / 10 hrs (Start 10:00)",
-        pricing: {
-          tourType: "car",
-          tourIdr: 950000,
-          tourNote: "Package #6 Private Car + Driver (10 hrs)",
-          tickets: [
-            { name: "Nusa Dua Beach", adultIdr: 0, childIdr: 0, note: "Free beach access (watersports extra)" },
-            { name: "GWK Cultural Park (Regular)", adultIdr: 150000, childIdr: 0, note: "Under 100cm free; Top Statue tour 400k" },
-            { name: "Padang-Padang Beach", adultIdr: 15000, childIdr: 0, note: "Toddler free" },
-            { name: "Uluwatu Temple", adultIdr: 50000, childIdr: 0, note: "Under 4 yrs free (Kecak Dance 150k extra)" },
-            { name: "Jimbaran Sunset Dinner", adultIdr: 0, childIdr: 0, note: "Free beach entry; food paid à la carte" }
-          ]
-        },
-        activities: [
-          {
-            name: "Nusa Dua - Enjoy watersport activities",
-            description: "Calm, reef-sheltered white-sand peninsula offering shallow turquoise lagoons and optional watersports like glass-bottom boats and banana rides.",
-            image: wm("Nusa_Dua_Bali.jpg"),
-            fallback: fb("Nusa Dua Beach")
-          },
-          {
-            name: "GWK (cultural park)",
-            description: "Expansive cliffside cultural park crowned by the colossal 121-metre Garuda Wisnu Kencana statue and wide paved plazas.",
-            image: wm("Garuda_Wisnu_Kencana_from_below.jpg"),
-            fallback: fb("GWK Cultural Park")
-          },
-          {
-            name: "Padang-Padang beach",
-            description: "Picture-perfect golden-sand cove tucked between limestone cliffs along the Bukit Peninsula, reached via a dramatic rock cleft.",
-            image: wm("Padang_Padang_Beach_Bali.jpg"),
-            fallback: fb("Padang-Padang Beach")
-          },
-          {
-            name: "Uluwatu Temple",
-            description: "Dramatic 11th-century sea temple perched 70 metres above crashing Indian Ocean waves on limestone cliffs.",
-            image: wm("Uluwatu_Temple.jpg"),
-            fallback: fb("Uluwatu Temple")
-          },
-          {
-            name: "Jimbaran - Experience a seafood sunset dinner",
-            description: "Iconic candlelit sunset dining right on the soft sand of Jimbaran Bay (with fresh grilled corn, veggies, tofu & rice options).",
-            image: wm("Jimbaran.jpg"),
-            fallback: fb("Jimbaran Sunset Dinner")
-          }
-        ],
         packagePrice: "950k IDR / 10 hrs (Start 10:00)",
         pricing: {
           tourType: "car",
@@ -1386,7 +1302,6 @@ Nikilesh Chivukula</div>
             backup: { name: "Jimbaran Bay Beachfront (100% Plant-Based Order)", location: "Jimbaran Beach", note: "All beachfront cafes happily grill sweet corn, eggplant, morning glory, tofu & steamed rice toe-in-the-sand." }
           }
         ],
-        toddlerTip: "Hold sunglasses & hats securely at Uluwatu Temple (cheeky monkeys!), and pack swim gear plus change of clothes for Nusa Dua & Padang-Padang."
         toddlerTip: "Hold sunglasses & hats securely at Uluwatu Temple (cheeky monkeys!), and pack swim gear plus change of clothes for Nusa Dua & Padang-Padang."
       },
       {
@@ -1578,7 +1493,6 @@ Nikilesh Chivukula</div>
         subtitle: "Sari Organic / Kajeng Rice Walk • Sanur Boardwalk Stop • Pre-Flight Dinner • GA718",
         category: "custom",
         transportBadge: "Walk/Grab + Airport Transfer (15:30)",
-        transportBadge: "Walk/Grab + Airport Transfer (15:30)",
         packagePrice: "Pre-booked Airport Car",
         pricing: {
           tourType: "car",
@@ -1600,7 +1514,6 @@ Nikilesh Chivukula</div>
         ],
         image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
         fallback: "https://placehold.co/800x500/047857/ecfdf5?text=Day+12:+Farewell+Bali",
-        summary: "Welcome 2027 with a serene morning stroll along the Jalan Kajeng / Subak Juwuk Manis Rice Field Walk right near Mamora Ubud, followed by a final swim and farewell lunch. Depart at 15:30 for a pre-flight dinner near the airport before boarding Garuda Indonesia GA718 at 20:20.",
         summary: "Welcome 2027 with a serene morning stroll along the Jalan Kajeng / Subak Juwuk Manis Rice Field Walk right near Mamora Ubud, followed by a final swim and farewell lunch. Depart at 15:30 for a pre-flight dinner near the airport before boarding Garuda Indonesia GA718 at 20:20.",
         schedule: [
           { time: "08:00", label: "Jalan Kajeng / Subak Juwuk Manis Rice Field Walk", detail: "Enjoy a peaceful, traffic-free morning walk through central Ubud's hidden rice paddies just steps from Jalan Sri Wedari." },
@@ -1631,7 +1544,6 @@ Nikilesh Chivukula</div>
 
     // Initialize Page
     document.addEventListener('DOMContentLoaded', () => {
-      renderBudgetSummary();
       renderBudgetSummary();
       renderDayPills();
       renderCards();
@@ -1748,7 +1660,6 @@ Nikilesh Chivukula</div>
           custom: 'bg-sky-600/95 text-white'
         };
         const costs = computeDayCosts(item);
-        const costs = computeDayCosts(item);
 
         return `
           <article id="day-card-${item.day}" class="card-hover bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm flex flex-col justify-between">
@@ -1783,42 +1694,8 @@ Nikilesh Chivukula</div>
               <!-- Card Body -->
               <div class="p-5 sm:p-6">
                 <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                <p class="text-sm text-slate-600 leading-relaxed mb-4">
                   ${item.summary}
                 </p>
-
-                ${item.activities ? `
-                <!-- Activity Photo & Description Grid -->
-                <div class="mb-5 bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5">
-                  <div class="flex items-center justify-between gap-2 text-amber-900 font-bold text-[11px] uppercase tracking-wider mb-3">
-                    <div class="flex items-center gap-1.5">
-                      <i data-lucide="images" class="w-3.5 h-3.5 text-amber-600"></i>
-                      <span>${item.category === 'package' ? 'Included Brochure Activities + Added Sights' : 'Sightseeing Activities'}</span>
-                    </div>
-                    <span class="text-[10px] font-semibold text-amber-700">${item.activities.length} Stops</span>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    ${item.activities.map(act => `
-                      <div class="bg-white rounded-xl overflow-hidden border border-amber-200/80 shadow-2xs flex flex-col">
-                        <div class="relative h-24 w-full bg-emerald-950 overflow-hidden">
-                          <img 
-                            src="${act.image}" 
-                            onerror="this.onerror=null;this.src='${act.fallback}';"
-                            alt="${act.name}" 
-                            loading="lazy"
-                            class="w-full h-full object-cover"
-                          />
-                          ${act.isAddon ? `<span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shadow-xs">Added Gem</span>` : ''}
-                        </div>
-                        <div class="p-2.5">
-                          <p class="font-bold text-xs text-slate-900 leading-snug">${act.name}</p>
-                          <p class="text-[11px] text-slate-600 leading-relaxed mt-1">${act.description}</p>
-                        </div>
-                      </div>
-                    `).join('')}
-                  </div>
-                </div>
-                ` : ''}
 
                 ${item.activities ? `
                 <!-- Activity Photo & Description Grid -->
@@ -1866,36 +1743,6 @@ Nikilesh Chivukula</div>
                       </div>
                     </div>
                   `).join('')}
-                </div>
-
-                <!-- Ticket & AUD Cost Breakdown -->
-                <div class="mb-5 bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <div class="flex items-center gap-1.5 text-sky-900 font-bold text-xs uppercase tracking-wider">
-                      <i data-lucide="ticket" class="w-4 h-4 text-sky-600"></i>
-                      <span>Tickets & Tour Cost (AUD)</span>
-                    </div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-bold">
-                      Day Total: ${fmtAud(costs.dayTotalIdr)} (${fmtAud(costs.perAdultTotalIdr)}/adult)
-                    </span>
-                  </div>
-                  <div class="space-y-1.5 text-xs">
-                    <div class="flex items-center justify-between gap-2 text-slate-700 bg-white/90 px-2.5 py-1.5 rounded-xl border border-sky-100">
-                      <span class="font-medium">${item.pricing.tourNote}</span>
-                      <span class="font-semibold text-slate-900 shrink-0">${fmtAud(costs.tourTotalIdr)} (${fmtAud(costs.tourPerAdultIdr)}/adult)</span>
-                    </div>
-                    ${item.pricing.tickets.map(t => {
-                      const lineTotal = t.adultIdr * 2 + t.childIdr;
-                      return `
-                        <div class="flex items-center justify-between gap-2 text-slate-600 px-1.5">
-                          <span class="truncate">${t.name} <span class="text-[11px] text-slate-400">(${t.note})</span></span>
-                          <span class="font-medium text-slate-800 shrink-0">
-                            ${lineTotal === 0 ? 'Free / Incl.' : `${fmtAud(t.adultIdr)} pp • ${fmtAud(lineTotal)} total`}
-                          </span>
-                        </div>
-                      `;
-                    }).join('')}
-                  </div>
                 </div>
 
                 <!-- Ticket & AUD Cost Breakdown -->
@@ -2006,7 +1853,6 @@ Nikilesh Chivukula</div>
       const modal = document.getElementById('day-modal');
       const content = document.getElementById('modal-content');
       const costs = computeDayCosts(item);
-      const costs = computeDayCosts(item);
 
       content.innerHTML = `
         <div class="relative h-60 sm:h-72 w-full bg-emerald-950">
@@ -2034,31 +1880,6 @@ Nikilesh Chivukula</div>
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Overview</h4>
             <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${item.summary}</p>
           </div>
-
-          ${item.activities ? `
-          <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-3">${item.category === 'package' ? 'Included Brochure Activities + Added Sights' : 'Sightseeing Activities'}</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${item.activities.map(act => `
-                <div class="bg-white rounded-2xl overflow-hidden border border-amber-200/70 shadow-2xs">
-                  <div class="relative h-32 w-full bg-emerald-950 overflow-hidden">
-                    <img 
-                      src="${act.image}" 
-                      onerror="this.onerror=null;this.src='${act.fallback}';"
-                      alt="${act.name}" 
-                      class="w-full h-full object-cover"
-                    />
-                    ${act.isAddon ? `<span class="absolute top-2 right-2 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shadow-xs">Added Gem</span>` : ''}
-                  </div>
-                  <div class="p-3">
-                    <p class="font-bold text-xs sm:text-sm text-slate-900">${act.name}</p>
-                    <p class="text-xs text-slate-600 leading-relaxed mt-1">${act.description}</p>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-          ` : ''}
 
           ${item.activities ? `
           <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
